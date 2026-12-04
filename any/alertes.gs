@@ -32,7 +32,10 @@ function lignes() {
 function ecrire(n, champs) {
   var sh = feuille();
   HEADS.forEach(function (key, c) {
-    if (Object.prototype.hasOwnProperty.call(champs, key)) sh.getRange(n, c + 1).setValue(champs[key]);
+    if (!Object.prototype.hasOwnProperty.call(champs, key)) return;
+    var cell = sh.getRange(n, c + 1);
+    if (key === "lastSent" || key === "filters" || key === "knownIds") cell.setNumberFormat("@");
+    cell.setValue(champs[key]);
   });
 }
 
@@ -82,6 +85,19 @@ function doPost(e) {
 
 function doGet(e) {
   var p = e.parameter || {};
+  if (p.agenda) {
+    var cb = String(p.callback || "anyAgenda").replace(/[^A-Za-z0-9_]/g, "");
+    if (!cb) cb = "anyAgenda";
+    var list = agendaDuJour().map(function (ev) {
+      return {
+        id: ev.id, title: ev.title, start: ev.start, end: ev.end, url: ev.url, cat: ev.cat,
+        who: ev.who, place: ev.place, area: ev.area, desc: ev.desc,
+        cap: ev.cap, seats: ev.seats, wait: ev.wait
+      };
+    });
+    return ContentService.createTextOutput(cb + "(" + JSON.stringify(list) + ")")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   var token = String(p.confirmer || p.stop || "");
   if (!token) return page("Alertes ANY", "Ce lien est incomplet.");
   var found = lignes().filter(function (r) { return String(r.token) === token; })[0];
@@ -107,9 +123,10 @@ function envoyerAlertes() {
     var ids = match.map(function (ev) { return String(ev.id); });
     var knownSet = {};
     (Array.isArray(known) ? known : []).forEach(function (id) { knownSet[String(id)] = true; });
-    var first = !row.lastSent;
+    var dernier = jourCle(row.lastSent);
+    var first = !dernier;
     var fresh = first ? [] : match.filter(function (ev) { return !knownSet[String(ev.id)]; });
-    var elapsed = first ? Number(row.maxDays) : joursEntre(String(row.lastSent), today);
+    var elapsed = first ? Number(row.maxDays) : joursEntre(dernier, today);
     var duNouveau = fresh.length > 0 && elapsed >= Number(row.minDays);
     var echeance = elapsed >= Number(row.maxDays);
     if (!duNouveau && !echeance) return;
@@ -131,15 +148,64 @@ function installer() {
   ScriptApp.newTrigger("envoyerAlertes").timeBased().everyDays(1).atHour(8).create();
 }
 
-function activites() {
-  var res = UrlFetchApp.fetch(EVENTS_URL, { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) throw new Error("Agenda illisible (" + res.getResponseCode() + ")");
-  var all = JSON.parse(res.getContentText()).map(prep);
+function agendaDuJour() {
   var today = ymd(new Date());
   var end = finHorizon(new Date());
-  var list = all.filter(function (ev) { return ev.date >= today && ev.date <= end; });
+  var fin = end.slice(0, 4) + "-09-01";
+  var res = UrlFetchApp.fetch(
+    "https://www.accueilnewyork.org/spip.php?page=calendrier_complet.json&start=" + today + "&end=" + fin,
+    { muteHttpExceptions: true }
+  );
+  if (res.getResponseCode() !== 200) throw new Error("Agenda illisible (" + res.getResponseCode() + ")");
+  var archive = {};
+  try {
+    var old = UrlFetchApp.fetch(EVENTS_URL, { muteHttpExceptions: true });
+    if (old.getResponseCode() === 200) {
+      JSON.parse(old.getContentText()).forEach(function (e) { archive[String(e.id)] = e; });
+    }
+  } catch (err) {}
+  var list = JSON.parse(res.getContentText()).map(function (e) {
+    return prep(fusion(e, archive[String(e.id)]));
+  }).filter(function (ev) { return ev.date >= today && ev.date <= end; });
   series(list);
   return list;
+}
+
+function activites() {
+  return agendaDuJour();
+}
+
+var COULEURS = {
+  "#eb506a": "accueil",
+  "#fac400": "art",
+  "#2a870b": "culture",
+  "#9c77f2": "famille",
+  "#5890d1": "sport",
+  "#a1614a": "langues",
+  "#ff801f": "carriere"
+};
+
+function fusion(e, old) {
+  old = old || {};
+  var color = String(e.color || "").toLowerCase();
+  var slug = String(e.url || old.url || "");
+  var link = slug.indexOf("http") === 0 ? slug : "https://www.accueilnewyork.org/" + slug.replace(/^\//, "");
+  var desc = e.description ? String(e.description).replace(/^\s+|\s+$/g, "") : "";
+  return {
+    id: String(e.id || old.id),
+    title: String(e.title || old.title || "").replace(/^\s+|\s+$/g, ""),
+    start: e.start || old.start,
+    end: e.end || old.end,
+    url: link,
+    cat: COULEURS[color] || old.cat || "accueil",
+    who: old.who || "",
+    place: old.place || "Non précisé",
+    area: old.area || "Non précisé",
+    desc: desc || old.desc || "",
+    cap: old.cap,
+    seats: old.seats,
+    wait: old.wait
+  };
 }
 
 function message(fresh, match, token) {
@@ -272,10 +338,21 @@ function finHorizon(today) {
   return year + "-08-31";
 }
 
+function jourCle(v) {
+  if (Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v.getTime())) return ymd(v);
+  var s = String(v || "").trim();
+  var iso = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+  var fr = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (fr) return fr[3] + "-" + pad(Number(fr[2])) + "-" + pad(Number(fr[1]));
+  return "";
+}
+
 function joursEntre(a, b) {
-  var da = new Date(Number(a.slice(0, 4)), Number(a.slice(5, 7)) - 1, Number(a.slice(8, 10)));
-  var db = new Date(Number(b.slice(0, 4)), Number(b.slice(5, 7)) - 1, Number(b.slice(8, 10)));
-  return Math.round((db - da) / 86400000);
+  var da = jourCle(a).split("-").map(Number);
+  var db = jourCle(b).split("-").map(Number);
+  if (da.length < 3 || db.length < 3) return 0;
+  return Math.round((new Date(db[0], db[1] - 1, db[2]) - new Date(da[0], da[1] - 1, da[2])) / 86400000);
 }
 
 function ymd(dt) {

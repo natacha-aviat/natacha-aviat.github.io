@@ -24,7 +24,92 @@ const KNOWN_KEY = "any-known-ids";
 const SEEN_AREAS_KEY = "any-seen-areas";
 const SESSION_NEW = "any-session-new";
 
-const EVENTS = (await fetch(new URL("events.json", import.meta.url)).then((r) => r.json())).map(prep);
+const COLOR_CAT = {
+  "#eb506a": "accueil",
+  "#fac400": "art",
+  "#2a870b": "culture",
+  "#9c77f2": "famille",
+  "#5890d1": "sport",
+  "#a1614a": "langues",
+  "#ff801f": "carriere"
+};
+
+function fromFeed(e) {
+  const color = String(e.color || "").toLowerCase();
+  let url = e.url || "";
+  if (url && !/^https?:/i.test(url)) url = "https://www.accueilnewyork.org/" + url.replace(/^\//, "");
+  return {
+    id: String(e.id),
+    title: String(e.title || "").trim(),
+    start: e.start,
+    end: e.end,
+    url,
+    cat: e.cat || COLOR_CAT[color] || "accueil",
+    who: e.who || "",
+    place: e.place || "Non précisé",
+    area: e.area || "Non précisé",
+    desc: e.desc || e.description || "",
+    cap: e.cap,
+    seats: e.seats,
+    wait: e.wait
+  };
+}
+
+function loadLive() {
+  const start = ymd(new Date());
+  const endYear = new Date().getMonth() > 7 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+  return new Promise((resolve, reject) => {
+    const cb = "anyAgenda" + Date.now();
+    let script = null;
+    let done = false;
+    const timer = setTimeout(() => { cleanup(); reject(new Error("délai")); }, 12000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cb];
+      if (script) script.remove();
+    }
+    window[cb] = (data) => { done = true; cleanup(); resolve(data); };
+    script = document.createElement("script");
+    script.src = ALERT_URL + "?agenda=1&start=" + start + "&end=" + endYear + "-09-01&callback=" + cb;
+    script.onerror = () => { cleanup(); reject(new Error("script")); };
+    script.onload = () => { if (!done) { cleanup(); reject(new Error("réponse")); } };
+    document.head.append(script);
+  });
+}
+
+let fromLive = false;
+let raw = [];
+try {
+  const live = await loadLive();
+  if (Array.isArray(live) && live.length) {
+    raw = live;
+    fromLive = true;
+  }
+} catch (e) {}
+if (!raw.length) {
+  raw = await fetch(new URL("events.json", import.meta.url)).then((r) => r.json());
+} else {
+  try {
+    const archive = await fetch(new URL("events.json", import.meta.url)).then((r) => r.json());
+    const byId = new Map(archive.map((e) => [String(e.id), e]));
+    raw = raw.map((e) => {
+      const old = byId.get(String(e.id));
+      if (!old) return e;
+      return Object.assign({}, old, e, {
+        who: e.who || old.who || "",
+        place: e.place && e.place !== "Non précisé" ? e.place : (old.place || "Non précisé"),
+        area: e.area && e.area !== "Non précisé" ? e.area : (old.area || "Non précisé"),
+        desc: e.desc || e.description || old.desc || "",
+        cap: e.cap != null ? e.cap : old.cap,
+        seats: e.seats != null ? e.seats : old.seats,
+        wait: e.wait != null ? e.wait : old.wait,
+        url: e.url || old.url,
+        cat: e.cat || old.cat
+      });
+    });
+  } catch (e) {}
+}
+const EVENTS = raw.map((e) => prep(fromFeed(e)));
 
 function prep(e) {
   const s = parts(e.start);
@@ -915,9 +1000,11 @@ linkLine.append(src, document.createTextNode("."));
 els.lede.append(document.createElement("br"), linkLine);
 
 const last = inHorizon.reduce((a, e) => e.date > a ? e.date : a, "");
-els.note.textContent = "Relevé du calendrier public le 18 novembre 2026"
-  + (last ? ". Dernier rendez-vous publié : " + fromYmd(last).getDate() + " " + MOIS[fromYmd(last).getMonth()] + " " + fromYmd(last).getFullYear() : "")
-  + ". Juillet et août n’ont pas encore de rencontres sur le site de l’ANY. L’adresse exacte et l’animateur ne figurent pas toujours sur la fiche publique : ils sont alors indiqués comme non précisés. Liste d’attente : plus aucune place, mais il reste de la place en liste d’attente. Complet : plus aucune place, y compris en liste d’attente. Relevé des places le 19 novembre 2026. Les badges Nouveau comparent cette liste à celle de votre visite précédente, sur cet appareil.";
+els.note.textContent = (fromLive
+  ? "Liste relue sur le calendrier officiel de l’ANY à l’ouverture de cette page."
+  : "Relevé du calendrier public le 18 novembre 2026. Le script Google n’a pas encore renvoyé la liste du jour.")
+  + (last ? " Dernier rendez-vous publié : " + fromYmd(last).getDate() + " " + MOIS[fromYmd(last).getMonth()] + " " + fromYmd(last).getFullYear() + "." : "")
+  + " Juillet et août n’ont pas encore de rencontres sur le site de l’ANY. L’adresse exacte et l’animateur ne figurent pas toujours sur la fiche publique : ils sont alors indiqués comme non précisés. Liste d’attente : plus aucune place, mais il reste de la place en liste d’attente. Complet : plus aucune place, y compris en liste d’attente. Les places détaillées viennent du dernier relevé enregistré ici. Les badges Nouveau comparent cette liste à celle de votre visite précédente, sur cet appareil.";
 
 function selectNewAreas() {
   const current = [...new Set(inHorizon.map((e) => e.area))];
