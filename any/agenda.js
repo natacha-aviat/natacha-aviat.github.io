@@ -55,26 +55,27 @@ function fromFeed(e) {
   };
 }
 
-function loadLive() {
+function liveQuery() {
   const start = ymd(new Date());
   const endYear = new Date().getMonth() > 7 ? new Date().getFullYear() + 1 : new Date().getFullYear();
-  return new Promise((resolve, reject) => {
-    const cb = "anyAgenda" + Date.now();
-    let script = null;
-    let done = false;
-    const timer = setTimeout(() => { cleanup(); reject(new Error("délai")); }, 12000);
-    function cleanup() {
-      clearTimeout(timer);
-      delete window[cb];
-      if (script) script.remove();
+  return "https://www.accueilnewyork.org/spip.php?page=calendrier_complet.json&start=" + start + "&end=" + endYear + "-09-01";
+}
+
+async function loadLive() {
+  const query = liveQuery();
+  try {
+    const direct = await fetch(query);
+    if (direct.ok) {
+      const data = await direct.json();
+      if (Array.isArray(data) && data.length) return data;
     }
-    window[cb] = (data) => { done = true; cleanup(); resolve(data); };
-    script = document.createElement("script");
-    script.src = ALERT_URL + "?agenda=1&start=" + start + "&end=" + endYear + "-09-01&callback=" + cb;
-    script.onerror = () => { cleanup(); reject(new Error("script")); };
-    script.onload = () => { if (!done) { cleanup(); reject(new Error("réponse")); } };
-    document.head.append(script);
-  });
+  } catch (e) {}
+  const relay = await fetch("https://r.jina.ai/" + query, { headers: { Accept: "application/json" } });
+  if (!relay.ok) throw new Error("relais");
+  const pack = await relay.json();
+  const data = JSON.parse(pack.data && pack.data.content);
+  if (!Array.isArray(data) || !data.length) throw new Error("liste");
+  return data;
 }
 
 let fromLive = false;
