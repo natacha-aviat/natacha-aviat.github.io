@@ -78,6 +78,101 @@ async function loadLive() {
   return data;
 }
 
+function decodeHtml(value) {
+  return String(value || "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseSeats(text) {
+  const src = String(text || "").replace(/<[^>]+>/g, " ").replace(/\*\*/g, " ");
+  const num = (label) => {
+    const m = src.match(new RegExp(label + "\\s*:\\s*(-?\\d+)", "i"));
+    return m ? Number(m[1]) : null;
+  };
+  const cap = num("Nombre de places maximum");
+  const left = num("Nombre de places restantes");
+  if (!Number.isInteger(cap) || !Number.isInteger(left)) return null;
+  let wait = 0;
+  if (/liste d['’]attente illimit/i.test(src)) wait = -1;
+  else {
+    const disponible = num("Nombre de places en liste d'attente disponible");
+    if (Number.isInteger(disponible)) wait = disponible;
+  }
+  return { cap, left, wait };
+}
+
+function parseFiche(text) {
+  const src = String(text || "");
+  const seats = parseSeats(src);
+  const head = src.split(/rendez-vous passés/i)[0];
+  const names = [];
+  const seen = new Set();
+  const add = (name) => {
+    const clean = decodeHtml(name);
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    names.push(clean);
+  };
+  for (const match of head.matchAll(/<a[^>]*id_auteur=\d+[^>]*>([^<]+)<\/a>/gi)) add(match[1]);
+  if (!names.length) {
+    for (const match of head.matchAll(/\[([^\]]+)\]\([^)]*ecrire_auteur[^)]*\)/gi)) add(match[1]);
+  }
+  let who = "";
+  if (names.length === 1) who = names[0];
+  else if (names.length === 2) who = names[0] + " et " + names[1];
+  else if (names.length > 2) who = names.slice(0, -1).join(", ") + " et " + names[names.length - 1];
+  let area = "";
+  const bandeau = src.match(/bandeau_titre">\s*<h1[^>]*>\s*([\s\S]*?)\s*<\/h1>/i);
+  if (bandeau) area = decodeHtml(bandeau[1]);
+  else {
+    const heading = src.match(/^#\s+(.+)$/m);
+    if (heading) area = decodeHtml(heading[1].replace(/\*+/g, ""));
+  }
+  return { seats, who, area };
+}
+
+async function enrichSeats(events) {
+  const queue = events.filter((e) => /^https?:/.test(e.url || ""));
+  let cursor = 0;
+  let done = 0;
+  async function worker() {
+    while (cursor < queue.length) {
+      const e = queue[cursor++];
+      try {
+        const relay = await fetch("https://r.jina.ai/" + e.url, { headers: { Accept: "application/json" } });
+        if (relay.ok) {
+          const pack = await relay.json();
+          const parsed = parseFiche(pack.data && pack.data.content);
+          if (parsed.seats) {
+            e.cap = parsed.seats.cap;
+            e.seats = parsed.seats.left;
+            e.wait = parsed.seats.wait;
+          }
+          if (parsed.who) e.who = parsed.who;
+          if (parsed.area) e.area = parsed.area;
+        }
+      } catch (err) {}
+      done += 1;
+      if (done % 12 === 0) {
+        refreshAreas();
+        render();
+      }
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  refreshAreas();
+  render();
+}
+
 let fromLive = false;
 let raw = [];
 try {
@@ -561,25 +656,7 @@ function buildControls() {
     els.days.append(b);
   });
 
-  const areas = [...new Set(inHorizon.map((e) => e.area))].sort((a, b) => a.localeCompare(b, "fr"));
-  areas.sort((a, b) => (a === "Non précisé") - (b === "Non précisé"));
-  areas.forEach((area) => {
-    const label = document.createElement("label");
-    label.className = "check";
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.checked = !state.excludedAreas.includes(area);
-    input.addEventListener("change", () => {
-      state.excludedAreas = input.checked
-        ? state.excludedAreas.filter((a) => a !== area)
-        : state.excludedAreas.concat(area);
-      saveFilters(); render();
-    });
-    const span = document.createElement("span");
-    span.textContent = area;
-    label.append(input, span);
-    els.areas.append(label);
-  });
+  refreshAreas();
 
   const places = [...new Set(inHorizon.map((e) => e.place))].sort((a, b) => a.localeCompare(b, "fr"));
   const opt0 = document.createElement("option");
@@ -601,6 +678,29 @@ function buildControls() {
   els.showWait.checked = state.showWait;
   els.showFull.checked = state.showFull;
   paintSlider();
+}
+
+function refreshAreas() {
+  els.areas.replaceChildren();
+  const areas = [...new Set(inHorizon.map((e) => e.area))].sort((a, b) => a.localeCompare(b, "fr"));
+  areas.sort((a, b) => (a === "Non précisé") - (b === "Non précisé"));
+  areas.forEach((area) => {
+    const label = document.createElement("label");
+    label.className = "check";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = !state.excludedAreas.includes(area);
+    input.addEventListener("change", () => {
+      state.excludedAreas = input.checked
+        ? state.excludedAreas.filter((a) => a !== area)
+        : state.excludedAreas.concat(area);
+      saveFilters(); render();
+    });
+    const span = document.createElement("span");
+    span.textContent = area;
+    label.append(input, span);
+    els.areas.append(label);
+  });
 }
 
 function paintSlider() {
@@ -1005,7 +1105,7 @@ els.note.textContent = (fromLive
   ? "Liste relue sur le calendrier officiel de l’ANY à l’ouverture de cette page."
   : "Relevé du calendrier public le 18 novembre 2026. Le script Google n’a pas encore renvoyé la liste du jour.")
   + (last ? " Dernier rendez-vous publié : " + fromYmd(last).getDate() + " " + MOIS[fromYmd(last).getMonth()] + " " + fromYmd(last).getFullYear() + "." : "")
-  + " Juillet et août n’ont pas encore de rencontres sur le site de l’ANY. L’adresse exacte et l’animateur ne figurent pas toujours sur la fiche publique : ils sont alors indiqués comme non précisés. Liste d’attente : plus aucune place, mais il reste de la place en liste d’attente. Complet : plus aucune place, y compris en liste d’attente. Les places détaillées viennent du dernier relevé enregistré ici. Les badges Nouveau comparent cette liste à celle de votre visite précédente, sur cet appareil.";
+  + " Juillet et août n’ont pas encore de rencontres sur le site de l’ANY. L’adresse exacte ne figure pas toujours sur la fiche publique : elle est alors indiquée comme non précisée. Liste d’attente : plus aucune place, mais il reste de la place en liste d’attente. Complet : plus aucune place, y compris en liste d’attente. Les places, l’animateur et le quartier sont relus sur chaque fiche publique après l’ouverture de la page. Les badges Nouveau comparent cette liste à celle de votre visite précédente, sur cet appareil.";
 
 function selectNewAreas() {
   const current = [...new Set(inHorizon.map((e) => e.area))];
@@ -1028,6 +1128,7 @@ function selectNewAreas() {
 selectNewAreas();
 buildControls();
 render();
+enrichSeats(inHorizon);
 try { paintTabBadge(novelty.first ? 0 : novelty.count); } catch (e) {}
 const nowRow = document.querySelector("tr.now");
 if (nowRow) nowRow.scrollIntoView({ block: "center" });

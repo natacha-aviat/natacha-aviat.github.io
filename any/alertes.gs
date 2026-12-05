@@ -167,8 +167,88 @@ function agendaDuJour() {
   var list = JSON.parse(res.getContentText()).map(function (e) {
     return prep(fusion(e, archive[String(e.id)]));
   }).filter(function (ev) { return ev.date >= today && ev.date <= end; });
+  lirePlaces(list);
   series(list);
   return list;
+}
+
+function decodeHtml(value) {
+  return String(value || "").replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCodePoint(Number(n)); })
+    .replace(/&#x([0-9a-f]+);/gi, function (_, n) { return String.fromCodePoint(parseInt(n, 16)); })
+    .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
+    .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/\s+/g, " ").trim();
+}
+
+function placesDepuis(html) {
+  var src = String(html || "").replace(/<[^>]+>/g, " ");
+  function num(label) {
+    var m = src.match(new RegExp(label + "\\s*:\\s*(-?\\d+)", "i"));
+    return m ? Number(m[1]) : null;
+  }
+  var cap = num("Nombre de places maximum");
+  var left = num("Nombre de places restantes");
+  if (cap === null || left === null || cap !== Math.floor(cap) || left !== Math.floor(left)) return null;
+  var wait = 0;
+  if (/liste d['’]attente illimit/i.test(src)) wait = -1;
+  else {
+    var disponible = num("Nombre de places en liste d'attente disponible");
+    if (disponible !== null && disponible === Math.floor(disponible)) wait = disponible;
+  }
+  return { cap: cap, left: left, wait: wait };
+}
+
+function ficheDepuis(html) {
+  var src = String(html || "");
+  var head = src.split(/rendez-vous passés/i)[0];
+  var names = [];
+  var seen = {};
+  var re = /<a[^>]*id_auteur=\d+[^>]*>([^<]+)<\/a>/gi;
+  var match;
+  while ((match = re.exec(head))) {
+    var name = decodeHtml(match[1]);
+    if (!name || seen[name]) continue;
+    seen[name] = true;
+    names.push(name);
+  }
+  var who = "";
+  if (names.length === 1) who = names[0];
+  else if (names.length === 2) who = names[0] + " et " + names[1];
+  else if (names.length > 2) who = names.slice(0, -1).join(", ") + " et " + names[names.length - 1];
+  var area = "";
+  var bandeau = src.match(/bandeau_titre">\s*<h1[^>]*>\s*([\s\S]*?)\s*<\/h1>/i);
+  if (bandeau) area = decodeHtml(bandeau[1]);
+  return { seats: placesDepuis(src), who: who, area: area };
+}
+
+function lirePlaces(list) {
+  var size = 20;
+  for (var start = 0; start < list.length; start += size) {
+    var indexes = [];
+    for (var i = start; i < list.length && i < start + size; i++) {
+      if (list[i].url) indexes.push(i);
+    }
+    if (!indexes.length) continue;
+    var responses;
+    try {
+      responses = UrlFetchApp.fetchAll(indexes.map(function (idx) {
+        return { url: list[idx].url, muteHttpExceptions: true, headers: { "User-Agent": "Mozilla/5.0" } };
+      }));
+    } catch (err) {
+      continue;
+    }
+    responses.forEach(function (res, n) {
+      if (res.getResponseCode() !== 200) return;
+      var parsed = ficheDepuis(res.getContentText());
+      if (parsed.seats) {
+        list[indexes[n]].cap = parsed.seats.cap;
+        list[indexes[n]].seats = parsed.seats.left;
+        list[indexes[n]].wait = parsed.seats.wait;
+      }
+      if (parsed.who) list[indexes[n]].who = parsed.who;
+      if (parsed.area) list[indexes[n]].area = parsed.area;
+    });
+  }
 }
 
 function activites() {
@@ -220,8 +300,10 @@ function message(fresh, match, token) {
 
 function ligne(ev) {
   var heure = String(ev.start).slice(11, 16) + "–" + String(ev.end).slice(11, 16);
+  var qui = ev.who ? texte(ev.who) + " — " : "";
+  var quartier = ev.area && ev.area !== "Non précisé" ? " — " + texte(ev.area) : "";
   return "<li><a href=\"" + texte(ev.url) + "\">" + texte(ev.title) + "</a> — " +
-    texte(ev.labelDate) + ", " + heure + " — " + texte(ev.place) + " — " + texte(places(ev)) + "</li>";
+    qui + texte(ev.labelDate) + ", " + heure + " — " + texte(ev.place) + quartier + " — " + texte(places(ev)) + "</li>";
 }
 
 function pied(token) {
