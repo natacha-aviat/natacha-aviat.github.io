@@ -218,7 +218,19 @@ function ficheDepuis(html) {
   var area = "";
   var bandeau = src.match(/bandeau_titre">\s*<h1[^>]*>\s*([\s\S]*?)\s*<\/h1>/i);
   if (bandeau) area = decodeHtml(bandeau[1]);
-  return { seats: placesDepuis(src), who: who, area: area };
+  return { seats: placesDepuis(src), who: who, area: area, signup: signupLabel(src) };
+}
+
+function signupLabel(html) {
+  var src = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  var match = src.match(/ouvertes à partir du\s+(1er|\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})(?:\s+à\s+(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
+  if (!match) return "";
+  var day = /^1er$/i.test(match[1]) ? "1er" : String(Number(match[1]));
+  var month = match[2].toLowerCase();
+  var year = Number(match[3]);
+  var time = match[4] ? ("0" + Number(match[4])).slice(-2) + ":" + match[5] : "";
+  var yearBit = year === new Date().getFullYear() ? "" : " " + year;
+  return "Inscriptions dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
 }
 
 function lirePlaces(list) {
@@ -247,6 +259,7 @@ function lirePlaces(list) {
       }
       if (parsed.who) list[indexes[n]].who = parsed.who;
       if (parsed.area) list[indexes[n]].area = parsed.area;
+      list[indexes[n]].signup = parsed.signup || "";
     });
   }
 }
@@ -300,10 +313,15 @@ function message(fresh, match, token) {
 
 function ligne(ev) {
   var heure = String(ev.start).slice(11, 16) + "–" + String(ev.end).slice(11, 16);
-  var qui = ev.who ? texte(ev.who) + " — " : "";
-  var quartier = ev.area && ev.area !== "Non précisé" ? " — " + texte(ev.area) : "";
-  return "<li><a href=\"" + texte(ev.url) + "\">" + texte(ev.title) + "</a> — " +
-    qui + texte(ev.labelDate) + ", " + heure + " — " + texte(ev.place) + quartier + " — " + texte(places(ev)) + "</li>";
+  var bits = [];
+  if (ev.who) bits.push(texte(ev.who));
+  bits.push(texte(ev.labelDate) + ", " + heure);
+  if (ev.place && ev.place !== "Non précisé") bits.push(texte(ev.place));
+  if (ev.area && ev.area !== "Non précisé") bits.push(texte(ev.area));
+  if (ev.signup) bits.push(texte(ev.signup));
+  var reste = places(ev);
+  if (reste) bits.push(texte(reste));
+  return "<li><a href=\"" + texte(ev.url) + "\">" + texte(ev.title) + "</a> — " + bits.join(" — ") + "</li>";
 }
 
 function pied(token) {
@@ -411,7 +429,7 @@ function places(e) {
   var kind = remplissage(e);
   if (kind === "wait") return "Liste d'attente";
   if (kind === "full") return "Complet";
-  if (!Number.isInteger(e.seats) || !Number.isInteger(e.cap) || e.cap <= 0) return "Places non précisées";
+  if (!Number.isInteger(e.seats) || !Number.isInteger(e.cap) || e.cap <= 0) return "";
   return e.seats + (e.seats > 1 ? " places restantes sur " : " place restante sur ") + e.cap;
 }
 

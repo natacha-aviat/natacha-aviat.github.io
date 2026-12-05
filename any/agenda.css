@@ -269,7 +269,7 @@ td.today .num { color: var(--accent); }
 }
 .card time { display: block; font-variant-numeric: tabular-nums; font-size: .78rem; font-weight: 700; }
 .card .title { display: block; font-weight: 700; font-size: .86rem; line-height: 1.25; margin-top: 2px; overflow-wrap: anywhere; }
-.card .meta { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
+.card .meta, .card .signup { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
 .fill {
   display: block; height: 6px; margin: 0 0 6px;
   border-radius: 99px; background: #efe6dc; overflow: hidden;
@@ -349,7 +349,7 @@ dd { margin: 0; font-weight: 650; }
   .card .badge { display: table; }
   .card time { display: inline; margin-right: .4rem; font-size: .86rem; }
   .card .title { display: inline; font-size: 1rem; overflow-wrap: break-word; }
-  .card .meta { font-size: .88rem; }
+  .card .meta, .card .signup { font-size: .88rem; }
   tr.now { box-shadow: inset 3px 0 0 var(--accent); }
   tr.now td:first-child { box-shadow: none; }
 }

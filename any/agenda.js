@@ -110,6 +110,18 @@ function parseSeats(text) {
   return { cap, left, wait };
 }
 
+function signupLabel(text) {
+  const src = String(text || "").replace(/<[^>]+>/g, " ").replace(/\*\*/g, " ").replace(/\s+/g, " ");
+  const match = src.match(/ouvertes à partir du\s+(1er|\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})(?:\s+à\s+(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
+  if (!match) return "";
+  const day = /^1er$/i.test(match[1]) ? "1er" : String(Number(match[1]));
+  const month = match[2].toLowerCase();
+  const year = Number(match[3]);
+  const time = match[4] ? String(Number(match[4])).padStart(2, "0") + ":" + match[5] : "";
+  const yearBit = year === new Date().getFullYear() ? "" : " " + year;
+  return "Inscriptions dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
+}
+
 function parseFiche(text) {
   const src = String(text || "");
   const seats = parseSeats(src);
@@ -137,7 +149,7 @@ function parseFiche(text) {
     const heading = src.match(/^#\s+(.+)$/m);
     if (heading) area = decodeHtml(heading[1].replace(/\*+/g, ""));
   }
-  return { seats, who, area };
+  return { seats, who, area, signup: signupLabel(src) };
 }
 
 async function enrichSeats(events) {
@@ -148,18 +160,23 @@ async function enrichSeats(events) {
     while (cursor < queue.length) {
       const e = queue[cursor++];
       try {
-        const relay = await fetch("https://r.jina.ai/" + e.url, { headers: { Accept: "application/json" } });
-        if (relay.ok) {
+        let content = "";
+        for (let attempt = 0; attempt < 2 && !content; attempt += 1) {
+          if (attempt) await new Promise((resolve) => setTimeout(resolve, 400));
+          const relay = await fetch("https://r.jina.ai/" + e.url, { headers: { Accept: "application/json" } });
+          if (!relay.ok) continue;
           const pack = await relay.json();
-          const parsed = parseFiche(pack.data && pack.data.content);
-          if (parsed.seats) {
-            e.cap = parsed.seats.cap;
-            e.seats = parsed.seats.left;
-            e.wait = parsed.seats.wait;
-          }
-          if (parsed.who) e.who = parsed.who;
-          if (parsed.area) e.area = parsed.area;
+          content = (pack.data && pack.data.content) || "";
         }
+        const parsed = parseFiche(content);
+        if (parsed.seats) {
+          e.cap = parsed.seats.cap;
+          e.seats = parsed.seats.left;
+          e.wait = parsed.seats.wait;
+        }
+        if (parsed.who) e.who = parsed.who;
+        if (parsed.area) e.area = parsed.area;
+        e.signup = parsed.signup || "";
       } catch (err) {}
       done += 1;
       if (done % 12 === 0) {
@@ -168,7 +185,7 @@ async function enrichSeats(events) {
       }
     }
   }
-  await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+  await Promise.all([worker(), worker(), worker()]);
   refreshAreas();
   render();
 }
@@ -827,7 +844,7 @@ function card(e) {
   const kind = fillKind(e);
   const seatText = fillLabel(kind);
   const ratio = fillRatio(e);
-  btn.setAttribute("aria-label", e.title + ", " + cat + (ratio ? ", " + ratio.label : "") + (seatText ? ", " + seatText : ""));
+  btn.setAttribute("aria-label", e.title + ", " + cat + (ratio ? ", " + ratio.label : "") + (seatText ? ", " + seatText : "") + (e.signup ? ", " + e.signup : ""));
   const bar = fillBar(e);
   if (bar) btn.append(bar);
   if (novelty.ids.has(e.id)) {
@@ -858,6 +875,12 @@ function card(e) {
     meta.className = "meta";
     meta.textContent = bits.join(" · ");
     btn.append(meta);
+  }
+  if (e.signup) {
+    const signup = document.createElement("span");
+    signup.className = "signup";
+    signup.textContent = e.signup;
+    btn.append(signup);
   }
   btn.addEventListener("click", () => openDetail(e, btn));
   return btn;
@@ -913,7 +936,7 @@ function openDetail(e, btn) {
   document.getElementById("detailTitle").textContent = e.title;
   const when = cap(JOUR[e.dow]) + " " + e.d + " " + MOIS[e.m - 1] + " " + e.y
     + ", " + fmtClock(e.sh, e.sm) + " – " + fmtClock(e.eh, e.em);
-  document.getElementById("detailWhen").textContent = when;
+  document.getElementById("detailWhen").textContent = e.signup ? when + " · " + e.signup : when;
   const badge = document.getElementById("detailBadge");
   badge.replaceChildren();
   const bar = fillBar(e);
