@@ -306,8 +306,14 @@ function message(fresh, match, token) {
   if (fresh.length) {
     html += "<h2>Nouvelles activités</h2><ul>" + fresh.map(ligne).join("") + "</ul>";
   }
-  html += "<h2>Activités qui correspondent à vos filtres</h2>";
-  html += match.length ? "<ul>" + match.map(ligne).join("") + "</ul>" : "<p>Aucune activité ne correspond en ce moment.</p>";
+  if (!match.length) {
+    html += "<p>Aucune activité ne correspond en ce moment.</p>";
+    return html + pied(token);
+  }
+  var ouvertes = match.filter(function (ev) { return !ev.signup; });
+  var plusTard = match.filter(function (ev) { return ev.signup; });
+  if (ouvertes.length) html += "<h2>On peut s'inscrire</h2><ul>" + ouvertes.map(ligne).join("") + "</ul>";
+  if (plusTard.length) html += "<h2>Inscription plus tard</h2><ul>" + plusTard.map(ligne).join("") + "</ul>";
   return html + pied(token);
 }
 
@@ -404,11 +410,9 @@ function passe(e, f) {
   var cats = f.excludedCats || [];
   var subs = f.excludedSubs || [];
   var days = (f.excludedDays || []).map(Number);
-  var areas = f.excludedAreas || [];
   if (cats.indexOf(e.cat) >= 0) return false;
   if (e.sub && subs.indexOf(e.sub) >= 0) return false;
   if (days.indexOf(e.dow) >= 0) return false;
-  if (areas.indexOf(e.area) >= 0) return false;
   if (f.place && e.place !== f.place) return false;
   var win0 = Number(f.h0) * 60;
   var win1 = Number(f.h1) * 60 + 59;

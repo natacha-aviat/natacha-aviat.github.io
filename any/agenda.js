@@ -21,7 +21,6 @@ const ALERT_KEY = "any-alert-v1";
 const ALERT_URL = "https://script.google.com/macros/s/AKfycbxZ7p5NrKl3njS7ntb0D-5-aPLADpF67VjlmisSdhBwg7ol6lfvqykOA8F_oIWVPxps6g/exec";
 const DMIN = 1, DMAX = 30;
 const KNOWN_KEY = "any-known-ids";
-const SEEN_AREAS_KEY = "any-seen-areas";
 const SESSION_NEW = "any-session-new";
 
 const COLOR_CAT = {
@@ -179,14 +178,10 @@ async function enrichSeats(events) {
         e.signup = parsed.signup || "";
       } catch (err) {}
       done += 1;
-      if (done % 12 === 0) {
-        refreshAreas();
-        render();
-      }
+      if (done % 12 === 0) render();
     }
   }
   await Promise.all([worker(), worker(), worker()]);
-  refreshAreas();
   render();
 }
 
@@ -314,7 +309,6 @@ const els = {
   q: document.getElementById("q"),
   cats: document.getElementById("cats"),
   days: document.getElementById("days"),
-  areas: document.getElementById("areas"),
   place: document.getElementById("place"),
   h0: document.getElementById("h0"),
   h1: document.getElementById("h1"),
@@ -509,7 +503,6 @@ function passes(e) {
   if (state.excludedCats.includes(e.cat)) return false;
   if (e.sub && state.excludedSubs.includes(e.sub)) return false;
   if (state.excludedDays.includes(e.dow)) return false;
-  if (state.excludedAreas.includes(e.area)) return false;
   if (state.place && e.place !== state.place) return false;
   if (state.onlyNew && !novelty.ids.has(e.id)) return false;
   const q = state.q.trim().toLowerCase();
@@ -529,7 +522,6 @@ function filterBlockers(e) {
     out.push({ key: "sub:" + e.sub, label: "« " + (sub ? sub.label : e.seriesLabel) + " »" });
   }
   if (state.excludedDays.includes(e.dow)) out.push({ key: "day:" + e.dow, label: "le " + JOUR[e.dow] });
-  if (state.excludedAreas.includes(e.area)) out.push({ key: "area:" + e.area, label: "le quartier " + e.area });
   if (state.place && e.place !== state.place) out.push({ key: "place", label: "le lieu « Tous les lieux »" });
   const q = state.q.trim();
   if (q && !searchBlob(e).includes(q.toLowerCase())) out.push({ key: "q", label: "la recherche « " + q + " »" });
@@ -673,7 +665,6 @@ function buildControls() {
     els.days.append(b);
   });
 
-  refreshAreas();
 
   const places = [...new Set(inHorizon.map((e) => e.place))].sort((a, b) => a.localeCompare(b, "fr"));
   const opt0 = document.createElement("option");
@@ -695,29 +686,6 @@ function buildControls() {
   els.showWait.checked = state.showWait;
   els.showFull.checked = state.showFull;
   paintSlider();
-}
-
-function refreshAreas() {
-  els.areas.replaceChildren();
-  const areas = [...new Set(inHorizon.map((e) => e.area))].sort((a, b) => a.localeCompare(b, "fr"));
-  areas.sort((a, b) => (a === "Non précisé") - (b === "Non précisé"));
-  areas.forEach((area) => {
-    const label = document.createElement("label");
-    label.className = "check";
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.checked = !state.excludedAreas.includes(area);
-    input.addEventListener("change", () => {
-      state.excludedAreas = input.checked
-        ? state.excludedAreas.filter((a) => a !== area)
-        : state.excludedAreas.concat(area);
-      saveFilters(); render();
-    });
-    const span = document.createElement("span");
-    span.textContent = area;
-    label.append(input, span);
-    els.areas.append(label);
-  });
 }
 
 function paintSlider() {
@@ -999,7 +967,6 @@ document.getElementById("reset").addEventListener("click", () => {
   state.excludedCats = [];
   state.excludedSubs = [];
   state.excludedDays = [];
-  state.excludedAreas = [];
   state.h0 = 9; state.h1 = 17;
   state.place = "";
   state.q = "";
@@ -1015,7 +982,6 @@ document.getElementById("reset").addEventListener("click", () => {
   els.showWait.checked = true;
   els.showFull.checked = false;
   els.cats.querySelectorAll("input").forEach((i) => { i.checked = true; i.indeterminate = false; i.disabled = false; });
-  els.areas.querySelectorAll("input").forEach((i) => { i.checked = true; });
   els.days.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "true"));
   paintSlider(); saveFilters(); render();
 });
@@ -1082,7 +1048,7 @@ alertForm.addEventListener("submit", (ev) => {
       excludedCats: state.excludedCats,
       excludedSubs: state.excludedSubs,
       excludedDays: state.excludedDays,
-      excludedAreas: state.excludedAreas,
+      excludedAreas: [],
       h0: state.h0,
       h1: state.h1,
       place: state.place,
@@ -1130,25 +1096,6 @@ els.note.textContent = (fromLive
   + (last ? " Dernier rendez-vous publié : " + fromYmd(last).getDate() + " " + MOIS[fromYmd(last).getMonth()] + " " + fromYmd(last).getFullYear() + "." : "")
   + " Juillet et août n’ont pas encore de rencontres sur le site de l’ANY. L’adresse exacte ne figure pas toujours sur la fiche publique : elle est alors indiquée comme non précisée. Liste d’attente : plus aucune place, mais il reste de la place en liste d’attente. Complet : plus aucune place, y compris en liste d’attente. Les places, l’animateur et le quartier sont relus sur chaque fiche publique après l’ouverture de la page. Les badges Nouveau comparent cette liste à celle de votre visite précédente, sur cet appareil.";
 
-function selectNewAreas() {
-  const current = [...new Set(inHorizon.map((e) => e.area))];
-  let seen = null;
-  try {
-    const raw = localStorage.getItem(SEEN_AREAS_KEY);
-    if (raw != null) seen = JSON.parse(raw);
-  } catch (e) { seen = null; }
-  if (Array.isArray(seen)) {
-    const known = new Set(seen.map(String));
-    const fresh = new Set(current.filter((area) => !known.has(area)));
-    if (fresh.size) {
-      state.excludedAreas = state.excludedAreas.filter((area) => !fresh.has(area));
-      saveFilters();
-    }
-  }
-  localStorage.setItem(SEEN_AREAS_KEY, JSON.stringify(current));
-}
-
-selectNewAreas();
 buildControls();
 render();
 enrichSeats(inHorizon);
