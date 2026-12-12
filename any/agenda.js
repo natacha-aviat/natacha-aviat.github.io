@@ -115,10 +115,7 @@ function signupLabel(text) {
   if (!match) return "";
   const day = /^1er$/i.test(match[1]) ? "1er" : String(Number(match[1]));
   const month = match[2].toLowerCase();
-  const year = Number(match[3]);
-  const time = match[4] ? String(Number(match[4])).padStart(2, "0") + ":" + match[5] : "";
-  const yearBit = year === new Date().getFullYear() ? "" : " " + year;
-  return "Dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
+  return day + " " + month;
 }
 
 function parseFiche(text) {
