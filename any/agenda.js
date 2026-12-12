@@ -123,12 +123,10 @@ function signupLabel(text) {
   return day + " " + month;
 }
 
-function lectureUtile(text) {
-  const src = String(text || "");
+function ficheUtile(text) {
+  const src = String(text || "").replace(/<[^>]+>/g, " ").replace(/\*\*/g, " ");
   return /ouvertes\s+[àa]\s+partir\s+du\s+(?:1er|\d{1,2})/i.test(src)
-    || /places\s+maximum/i.test(src)
-    || /inscriptions\s+sont\s+ferm/i.test(src)
-    || /inscription\s+en\s+ligne/i.test(src);
+    || /places\s+maximum\s*:\s*-?\d+/i.test(src);
 }
 
 function parseFiche(text) {
@@ -163,14 +161,14 @@ function parseFiche(text) {
 
 async function lireFiche(url) {
   let best = "";
-  for (let attempt = 0; attempt < 3 && !lectureUtile(best); attempt += 1) {
+  for (let attempt = 0; attempt < 4 && !ficheUtile(best); attempt += 1) {
     if (attempt) await new Promise((resolve) => setTimeout(resolve, 900));
     try {
       const relay = await fetch("https://r.jina.ai/" + encodeURI(url), { headers: { Accept: "application/json" } });
       if (!relay.ok) continue;
       const pack = await relay.json();
       const next = (pack.data && pack.data.content) || "";
-      if (lectureUtile(next) || next.length > best.length) best = next;
+      if (ficheUtile(next) || next.length > best.length) best = next;
     } catch (err) {}
   }
   return best;
@@ -178,15 +176,19 @@ async function lireFiche(url) {
 
 function appliquerFiche(e, content) {
   const parsed = parseFiche(content);
-  if (parsed.seats) {
+  if (parsed.signup) {
+    e.signup = parsed.signup;
+    e.cap = undefined;
+    e.seats = undefined;
+    e.wait = undefined;
+  } else if (parsed.seats) {
     e.cap = parsed.seats.cap;
     e.seats = parsed.seats.left;
     e.wait = parsed.seats.wait;
   }
   if (parsed.who) e.who = parsed.who;
   if (parsed.area) e.area = parsed.area;
-  if (parsed.signup) e.signup = parsed.signup;
-  e.ficheLue = lectureUtile(content);
+  e.ficheLue = ficheUtile(content);
 }
 
 async function enrichSeats(events) {
@@ -202,7 +204,9 @@ async function enrichSeats(events) {
     }
   }
   await Promise.all([worker(), worker()]);
-  for (const e of queue.filter((item) => !item.ficheLue)) {
+  const encore = queue.filter((item) => !item.ficheLue);
+  if (encore.length) await new Promise((resolve) => setTimeout(resolve, 1500));
+  for (const e of encore) {
     appliquerFiche(e, await lireFiche(e.url));
     render();
   }
@@ -479,6 +483,7 @@ function paintTabBadge(count) {
 }
 
 function fillKind(e) {
+  if (e.signup) return "";
   if (!Number.isInteger(e.seats) || e.seats > 0) return "";
   if (e.wait === -1 || (Number.isInteger(e.wait) && e.wait > 0)) return "wait";
   return "full";
