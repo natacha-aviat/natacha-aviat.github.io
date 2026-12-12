@@ -110,12 +110,25 @@ function parseSeats(text) {
 }
 
 function signupLabel(text) {
-  const src = String(text || "").replace(/<[^>]+>/g, " ").replace(/\*\*/g, " ").replace(/\s+/g, " ");
-  const match = src.match(/ouvertes à partir du\s+(1er|\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})(?:\s+à\s+(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
+  const src = String(text || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\*\*/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\u00a0|\u202f/g, " ")
+    .replace(/\s+/g, " ");
+  const match = src.match(/ouvertes\s+[àa]\s+partir\s+du\s+(1er|\d{1,2})\s+([A-Za-zÀ-ÿ]+)/i);
   if (!match) return "";
   const day = /^1er$/i.test(match[1]) ? "1er" : String(Number(match[1]));
   const month = match[2].toLowerCase();
   return day + " " + month;
+}
+
+function lectureUtile(text) {
+  const src = String(text || "");
+  return /ouvertes\s+[àa]\s+partir\s+du\s+(?:1er|\d{1,2})/i.test(src)
+    || /places\s+maximum/i.test(src)
+    || /inscriptions\s+sont\s+ferm/i.test(src)
+    || /inscription\s+en\s+ligne/i.test(src);
 }
 
 function parseFiche(text) {
@@ -148,6 +161,34 @@ function parseFiche(text) {
   return { seats, who, area, signup: signupLabel(src) };
 }
 
+async function lireFiche(url) {
+  let best = "";
+  for (let attempt = 0; attempt < 3 && !lectureUtile(best); attempt += 1) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 900));
+    try {
+      const relay = await fetch("https://r.jina.ai/" + encodeURI(url), { headers: { Accept: "application/json" } });
+      if (!relay.ok) continue;
+      const pack = await relay.json();
+      const next = (pack.data && pack.data.content) || "";
+      if (lectureUtile(next) || next.length > best.length) best = next;
+    } catch (err) {}
+  }
+  return best;
+}
+
+function appliquerFiche(e, content) {
+  const parsed = parseFiche(content);
+  if (parsed.seats) {
+    e.cap = parsed.seats.cap;
+    e.seats = parsed.seats.left;
+    e.wait = parsed.seats.wait;
+  }
+  if (parsed.who) e.who = parsed.who;
+  if (parsed.area) e.area = parsed.area;
+  if (parsed.signup) e.signup = parsed.signup;
+  e.ficheLue = lectureUtile(content);
+}
+
 async function enrichSeats(events) {
   const queue = events.filter((e) => /^https?:/.test(e.url || ""));
   let cursor = 0;
@@ -155,30 +196,16 @@ async function enrichSeats(events) {
   async function worker() {
     while (cursor < queue.length) {
       const e = queue[cursor++];
-      try {
-        let content = "";
-        for (let attempt = 0; attempt < 2 && !content; attempt += 1) {
-          if (attempt) await new Promise((resolve) => setTimeout(resolve, 400));
-          const relay = await fetch("https://r.jina.ai/" + e.url, { headers: { Accept: "application/json" } });
-          if (!relay.ok) continue;
-          const pack = await relay.json();
-          content = (pack.data && pack.data.content) || "";
-        }
-        const parsed = parseFiche(content);
-        if (parsed.seats) {
-          e.cap = parsed.seats.cap;
-          e.seats = parsed.seats.left;
-          e.wait = parsed.seats.wait;
-        }
-        if (parsed.who) e.who = parsed.who;
-        if (parsed.area) e.area = parsed.area;
-        e.signup = parsed.signup || "";
-      } catch (err) {}
+      appliquerFiche(e, await lireFiche(e.url));
       done += 1;
-      if (done % 12 === 0) render();
+      if (done % 8 === 0) render();
     }
   }
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all([worker(), worker()]);
+  for (const e of queue.filter((item) => !item.ficheLue)) {
+    appliquerFiche(e, await lireFiche(e.url));
+    render();
+  }
   render();
 }
 
