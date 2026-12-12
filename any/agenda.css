@@ -284,7 +284,8 @@ td.today .num { color: var(--accent); }
 .card .seat { display: inline-block; max-width: 100%; text-align: center; }
 .badge { background: var(--accent); color: white; }
 .seat.wait { background: #f4e3c4; color: #6a4a16; }
-.seat.full { background: #efe6dc; color: #6e655c; }
+.seat.full, .seat.later { background: #efe6dc; color: #6e655c; }
+.seat.later { text-transform: none; letter-spacing: 0; }
 .empty-cell { color: #c8beb2; font-size: .8rem; }
 .note { color: var(--muted); font-size: .85rem; margin: 12px 4px 0; }
 dialog {

@@ -125,11 +125,17 @@ function envoyerAlertes() {
     (Array.isArray(known) ? known : []).forEach(function (id) { knownSet[String(id)] = true; });
     var dernier = jourCle(row.lastSent);
     var first = !dernier;
-    var fresh = first ? [] : match.filter(function (ev) { return !knownSet[String(ev.id)]; });
+    var inedites = first ? [] : match.filter(function (ev) { return !knownSet[String(ev.id)]; });
+    var ouvertures = first ? [] : match.filter(function (ev) {
+      return knownSet[String(ev.id)] && ev.signupOn === today;
+    });
     var elapsed = first ? Number(row.maxDays) : joursEntre(dernier, today);
-    var duNouveau = fresh.length > 0 && elapsed >= Number(row.minDays);
+    var duNouveau = inedites.length > 0 && elapsed >= Number(row.minDays);
     var echeance = elapsed >= Number(row.maxDays);
-    if (!duNouveau && !echeance) return;
+    if (!duNouveau && !ouvertures.length && !echeance) return;
+    var fresh = [];
+    if (duNouveau || echeance) fresh = fresh.concat(inedites);
+    if (ouvertures.length) fresh = fresh.concat(ouvertures);
     var sujet = fresh.length ? fresh.length + " nouvelle" + (fresh.length > 1 ? "s" : "") + " activité" + (fresh.length > 1 ? "s" : "") + " ANY" : "Votre agenda ANY";
     envoyer(String(row.email), sujet, message(fresh, match, String(row.token)));
     ecrire(row._n, { lastSent: today, knownIds: JSON.stringify(ids) });
@@ -218,19 +224,32 @@ function ficheDepuis(html) {
   var area = "";
   var bandeau = src.match(/bandeau_titre">\s*<h1[^>]*>\s*([\s\S]*?)\s*<\/h1>/i);
   if (bandeau) area = decodeHtml(bandeau[1]);
-  return { seats: placesDepuis(src), who: who, area: area, signup: signupLabel(src) };
+  var inscription = signupInfo(src);
+  return { seats: placesDepuis(src), who: who, area: area, signup: inscription.label, signupOn: inscription.on };
 }
 
-function signupLabel(html) {
+function signupInfo(html) {
   var src = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   var match = src.match(/ouvertes à partir du\s+(1er|\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})(?:\s+à\s+(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
-  if (!match) return "";
+  if (!match) return { label: "", on: "" };
   var day = /^1er$/i.test(match[1]) ? "1er" : String(Number(match[1]));
   var month = match[2].toLowerCase();
   var year = Number(match[3]);
   var time = match[4] ? ("0" + Number(match[4])).slice(-2) + ":" + match[5] : "";
   var yearBit = year === new Date().getFullYear() ? "" : " " + year;
-  return "Inscriptions dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
+  var mois = moisNumero(month);
+  var quantieme = day === "1er" ? 1 : Number(day);
+  var on = mois ? year + "-" + pad(mois) + "-" + pad(quantieme) : "";
+  return { label: "Dès le " + day + " " + month + yearBit + (time ? " à " + time : ""), on: on };
+}
+
+function moisNumero(nom) {
+  var n = String(nom || "").toLowerCase();
+  if (n === "fevrier") n = "février";
+  if (n === "aout") n = "août";
+  var noms = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var i = noms.indexOf(n);
+  return i < 0 ? 0 : i + 1;
 }
 
 function lirePlaces(list) {
@@ -260,6 +279,7 @@ function lirePlaces(list) {
       if (parsed.who) list[indexes[n]].who = parsed.who;
       if (parsed.area) list[indexes[n]].area = parsed.area;
       list[indexes[n]].signup = parsed.signup || "";
+      list[indexes[n]].signupOn = parsed.signupOn || "";
     });
   }
 }
@@ -310,20 +330,18 @@ function message(fresh, match, token) {
     html += "<p>Aucune activité ne correspond en ce moment.</p>";
     return html + pied(token);
   }
-  var ouvertes = match.filter(function (ev) { return !ev.signup; });
-  var plusTard = match.filter(function (ev) { return ev.signup; });
-  if (ouvertes.length) html += "<h2>On peut s'inscrire</h2><ul>" + ouvertes.map(ligne).join("") + "</ul>";
-  if (plusTard.length) html += "<h2>Inscription plus tard</h2><ul>" + plusTard.map(ligne).join("") + "</ul>";
+  var aujourdhui = ymd(new Date());
+  var ouvertes = match.filter(function (ev) { return !ev.signup || ev.signupOn === aujourdhui; });
+  var plusTard = match.filter(function (ev) { return ev.signup && ev.signupOn !== aujourdhui; });
+  if (ouvertes.length) html += "<ul>" + ouvertes.map(ligne).join("") + "</ul>";
+  if (plusTard.length) html += "<h2>Inscription à venir</h2><ul>" + plusTard.map(ligne).join("") + "</ul>";
   return html + pied(token);
 }
 
 function ligne(ev) {
   var heure = String(ev.start).slice(11, 16) + "–" + String(ev.end).slice(11, 16);
   var bits = [];
-  if (ev.who) bits.push(texte(ev.who));
   bits.push(texte(ev.labelDate) + ", " + heure);
-  if (ev.place && ev.place !== "Non précisé") bits.push(texte(ev.place));
-  if (ev.area && ev.area !== "Non précisé") bits.push(texte(ev.area));
   if (ev.signup) bits.push(texte(ev.signup));
   var reste = places(ev);
   if (reste) bits.push(texte(reste));
@@ -434,7 +452,7 @@ function places(e) {
   if (kind === "wait") return "Liste d'attente";
   if (kind === "full") return "Complet";
   if (!Number.isInteger(e.seats) || !Number.isInteger(e.cap) || e.cap <= 0) return "";
-  return e.seats + (e.seats > 1 ? " places restantes sur " : " place restante sur ") + e.cap;
+  return e.seats + (e.seats > 1 ? " places sur " : " place sur ") + e.cap;
 }
 
 function finHorizon(today) {

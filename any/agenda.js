@@ -118,7 +118,7 @@ function signupLabel(text) {
   const year = Number(match[3]);
   const time = match[4] ? String(Number(match[4])).padStart(2, "0") + ":" + match[5] : "";
   const yearBit = year === new Date().getFullYear() ? "" : " " + year;
-  return "Inscriptions dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
+  return "Dès le " + day + " " + month + yearBit + (time ? " à " + time : "");
 }
 
 function parseFiche(text) {
@@ -469,7 +469,7 @@ function fillRatio(e) {
   if (!Number.isInteger(e.seats) || !Number.isInteger(e.cap) || e.cap <= 0) return null;
   const left = Math.max(0, Math.min(e.seats, e.cap));
   const ratio = (e.cap - left) / e.cap;
-  const label = left + (left > 1 ? " places restantes sur " : " place restante sur ") + e.cap;
+  const label = left + (left > 1 ? " places sur " : " place sur ") + e.cap;
   return { ratio, left, cap: e.cap, label };
 }
 function fillBar(e) {
@@ -813,19 +813,26 @@ function card(e) {
   const seatText = fillLabel(kind);
   const ratio = fillRatio(e);
   btn.setAttribute("aria-label", e.title + ", " + cat + (ratio ? ", " + ratio.label : "") + (seatText ? ", " + seatText : "") + (e.signup ? ", " + e.signup : ""));
-  const bar = fillBar(e);
-  if (bar) btn.append(bar);
+  if (e.signup) {
+    const later = document.createElement("span");
+    later.className = "seat later";
+    later.textContent = e.signup;
+    btn.append(later);
+  } else {
+    const bar = fillBar(e);
+    if (bar) btn.append(bar);
+    if (seatText) {
+      const seat = document.createElement("span");
+      seat.className = "seat " + kind;
+      seat.textContent = seatText;
+      btn.append(seat);
+    }
+  }
   if (novelty.ids.has(e.id)) {
     const b = document.createElement("span");
     b.className = "badge";
     b.textContent = "Nouveau";
     btn.append(b);
-  }
-  if (seatText) {
-    const seat = document.createElement("span");
-    seat.className = "seat " + kind;
-    seat.textContent = seatText;
-    btn.append(seat);
   }
   const time = document.createElement("time");
   time.textContent = fmtClock(e.sh, e.sm) + "–" + fmtClock(e.eh, e.em);
@@ -834,21 +841,11 @@ function card(e) {
   title.className = "title";
   title.textContent = e.title;
   btn.append(time, title);
-  const bits = [];
-  if (e.who) bits.push(e.who);
-  if (e.place && e.place !== "Non précisé") bits.push(e.place);
-  else if (e.area && e.area !== "Non précisé") bits.push(e.area);
-  if (bits.length) {
+  if (e.place && e.place !== "Non précisé") {
     const meta = document.createElement("span");
     meta.className = "meta";
-    meta.textContent = bits.join(" · ");
+    meta.textContent = e.place;
     btn.append(meta);
-  }
-  if (e.signup) {
-    const signup = document.createElement("span");
-    signup.className = "signup";
-    signup.textContent = e.signup;
-    btn.append(signup);
   }
   btn.addEventListener("click", () => openDetail(e, btn));
   return btn;
@@ -904,23 +901,30 @@ function openDetail(e, btn) {
   document.getElementById("detailTitle").textContent = e.title;
   const when = cap(JOUR[e.dow]) + " " + e.d + " " + MOIS[e.m - 1] + " " + e.y
     + ", " + fmtClock(e.sh, e.sm) + " – " + fmtClock(e.eh, e.em);
-  document.getElementById("detailWhen").textContent = e.signup ? when + " · " + e.signup : when;
+  document.getElementById("detailWhen").textContent = when;
   const badge = document.getElementById("detailBadge");
   badge.replaceChildren();
-  const bar = fillBar(e);
-  if (bar) badge.append(bar);
+  if (e.signup) {
+    const later = document.createElement("span");
+    later.className = "seat later";
+    later.textContent = e.signup;
+    badge.append(later);
+  } else {
+    const bar = fillBar(e);
+    if (bar) badge.append(bar);
+    const seatText = fillLabel(fillKind(e));
+    if (seatText) {
+      const seat = document.createElement("span");
+      seat.className = "seat " + fillKind(e);
+      seat.textContent = seatText;
+      badge.append(seat);
+    }
+  }
   if (novelty.ids.has(e.id)) {
     const b = document.createElement("span");
     b.className = "badge";
     b.textContent = "Nouveau depuis votre dernière visite";
     badge.append(b);
-  }
-  const seatText = fillLabel(fillKind(e));
-  if (seatText) {
-    const seat = document.createElement("span");
-    seat.className = "seat " + fillKind(e);
-    seat.textContent = seatText;
-    badge.append(seat);
   }
   document.getElementById("detailWho").textContent = e.who || "Non indiqué sur la fiche publique";
   document.getElementById("detailPlace").textContent = e.place;
