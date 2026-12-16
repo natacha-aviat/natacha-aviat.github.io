@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>diskuti</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body.admin .gate { display: flex; }
+    .admin-list { width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
+    .admin-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    .admin-note { margin: 0; color: var(--ink-soft); }
+  </style>
+</head>
+<body class="admin">
+  <section class="gate">
+    <form class="gate-card" id="panel">
+      <h1>diskuti</h1>
+      <p class="rules">Reports, and a ban by code. The secret stays in this tab.</p>
+      <label class="sr" for="secret">Secret</label>
+      <input id="secret" type="password" autocomplete="current-password" placeholder="Secret">
+      <button type="button" id="load" class="enter">Show reports</button>
+      <div class="admin-list" id="reports"></div>
+      <label class="sr" for="code">Code</label>
+      <input id="code" autocomplete="off" spellcheck="false" placeholder="Code to ban">
+      <button type="button" id="ban" class="enter">Ban this code</button>
+      <p class="admin-note" id="note"></p>
+    </form>
+  </section>
+  <script>
+    const note = document.getElementById("note");
+
+    async function call(body) {
+      const response = await fetch("/api/admin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${document.getElementById("secret").value}`,
+        },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "failed");
+      return data;
+    }
+
+    document.getElementById("load").addEventListener("click", async () => {
+      note.textContent = "";
+      try {
+        const data = await call({});
+        const reports = data.reports || [];
+        document.getElementById("reports").innerHTML = reports.map((report) => {
+          const thread = report.threads || {};
+          const other = thread.author_id === report.reporter_id ? thread.responder_id : thread.author_id;
+          return `<div class="admin-row"><span class="meta">${report.created_at || ""}</span><button type="button" class="text-btn" data-ban="${other || ""}">Ban</button></div>`;
+        }).join("") || `<p class="admin-note">No reports.</p>`;
+      } catch (error) {
+        note.textContent = error.message;
+      }
+    });
+
+    document.getElementById("reports").addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-ban]");
+      if (!button || !button.dataset.ban) return;
+      note.textContent = "";
+      try {
+        await call({ action: "ban", accountId: button.dataset.ban });
+        note.textContent = "Banned.";
+      } catch (error) {
+        note.textContent = error.message;
+      }
+    });
+
+    document.getElementById("ban").addEventListener("click", async () => {
+      note.textContent = "";
+      try {
+        await call({ action: "ban", code: document.getElementById("code").value });
+        note.textContent = "Banned.";
+        document.getElementById("code").value = "";
+      } catch (error) {
+        note.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

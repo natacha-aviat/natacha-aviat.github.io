@@ -206,7 +206,15 @@ button {
   width: min(var(--column), 100%);
   justify-self: center;
   grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
 }
+
+.who-actions { display: flex; gap: 0.85rem; }
+
+body[data-view="waiting"] .who-actions { display: none; }
 
 .who-name {
   margin: 0;
@@ -283,8 +291,13 @@ button {
 }
 
 body[data-view="empty"] .thread-view,
+body[data-view="waiting"] .thread-view,
 body[data-view="empty"] .who,
 body[data-view="empty"] .top { display: none; }
+
+.waiting-view { display: none; }
+
+body[data-view="waiting"] .waiting-view { display: block; }
 
 body[data-view="empty"] .empty-view { display: flex; }
 
@@ -392,10 +405,104 @@ textarea::placeholder { color: #8f8274; }
 
 button:focus-visible,
 textarea:focus-visible,
-a:focus-visible {
+a:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--ochre);
   outline-offset: 3px;
 }
+
+.app[hidden],
+.gate[hidden] { display: none !important; }
+
+.gate {
+  display: none;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+body[data-screen="gate"] .gate-enter,
+body[data-screen="save"] .gate-save,
+body[data-screen="return"] .gate-return { display: flex; }
+
+.gate-card {
+  width: min(28rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.gate h1,
+.new-code {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.gate h1 { font-size: 2.4rem; }
+
+.new-code {
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+}
+
+.rules,
+.code-error {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.age {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.enter {
+  background: var(--ochre);
+  color: var(--field);
+  border-radius: 4px;
+  padding: 0.55rem 0.95rem;
+}
+
+.enter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gate input[type="text"] {
+  width: 100%;
+  border: 1px solid #e3d6c8;
+  background: var(--field);
+  border-radius: 6px;
+  padding: 0.75rem 0.85rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+}
+
+.read-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.read-lang select {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.side-empty { padding: 0.4rem 0.7rem; }
 
 @media (max-width: 760px) {
   .sidebar {

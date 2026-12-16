@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/write-config.mjs",
+  "framework": null
+}
