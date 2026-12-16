@@ -159,19 +159,26 @@ function parseFiche(text) {
   return { seats, who, area, signup: signupLabel(src) };
 }
 
-async function lireFiche(url) {
-  let best = "";
-  for (let attempt = 0; attempt < 4 && !ficheUtile(best); attempt += 1) {
-    if (attempt) await new Promise((resolve) => setTimeout(resolve, 900));
-    try {
-      const relay = await fetch("https://r.jina.ai/" + encodeURI(url), { headers: { Accept: "application/json" } });
-      if (!relay.ok) continue;
-      const pack = await relay.json();
-      const next = (pack.data && pack.data.content) || "";
-      if (ficheUtile(next) || next.length > best.length) best = next;
-    } catch (err) {}
+let prochaineLecture = 0;
+
+async function lireContenu(url, selector) {
+  const wait = Math.max(0, prochaineLecture - Date.now());
+  prochaineLecture = Math.max(Date.now(), prochaineLecture) + 3200;
+  if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+  const headers = { Accept: "application/json", "X-No-Cache": "true" };
+  if (selector) headers["X-Target-Selector"] = selector;
+  try {
+    const relay = await fetch("https://r.jina.ai/" + encodeURI(url), { headers });
+    if (relay.status === 429) {
+      prochaineLecture = Date.now() + 45000;
+      return "";
+    }
+    if (!relay.ok) return "";
+    const pack = await relay.json();
+    return (pack.data && pack.data.content) || "";
+  } catch (err) {
+    return "";
   }
-  return best;
 }
 
 function appliquerFiche(e, content) {
@@ -193,21 +200,16 @@ function appliquerFiche(e, content) {
 
 async function enrichSeats(events) {
   const queue = events.filter((e) => /^https?:/.test(e.url || ""));
-  let cursor = 0;
-  let done = 0;
-  async function worker() {
-    while (cursor < queue.length) {
-      const e = queue[cursor++];
-      appliquerFiche(e, await lireFiche(e.url));
-      done += 1;
-      if (done % 8 === 0) render();
-    }
+  const encore = [];
+  for (const e of queue) {
+    const content = await lireContenu(e.url);
+    appliquerFiche(e, content);
+    if (!e.ficheLue) encore.push(e);
+    render();
   }
-  await Promise.all([worker(), worker()]);
-  const encore = queue.filter((item) => !item.ficheLue);
-  if (encore.length) await new Promise((resolve) => setTimeout(resolve, 1500));
   for (const e of encore) {
-    appliquerFiche(e, await lireFiche(e.url));
+    const bloc = await lireContenu(e.url, ".inscription_evenement, .formulaire_information");
+    if (ficheUtile(bloc)) appliquerFiche(e, bloc);
     render();
   }
   render();

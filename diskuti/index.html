@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>diskuti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,460;9..144,560&family=Source+Sans+3:wght@400;560&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="thread">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <a class="wordmark" href="index.html">diskuti</a>
+        <button type="button" class="text-btn" data-show="empty">New Chat</button>
+      </div>
+
+      <div class="side-scroll">
+        <section class="side-block">
+          <h2 class="side-label">Find your next conversation</h2>
+          <nav class="threads" aria-label="Find your next conversation">
+            <button type="button" class="thread offer">
+              <span class="excerpt">I would like to know how you decide a story is finished.</span>
+              <span class="meta">A human · now</span>
+            </button>
+            <button type="button" class="thread offer">
+              <span class="excerpt">Would you read this opening and tell me where it slips?</span>
+              <span class="meta">A human · 4 min</span>
+            </button>
+            <button type="button" class="thread offer">
+              <span class="excerpt">I would like to know how a title arrives, if it arrives at all.</span>
+              <span class="meta">A human · 12 min</span>
+            </button>
+          </nav>
+        </section>
+
+        <section class="side-block">
+          <h2 class="side-label">Recent</h2>
+          <nav class="threads" aria-label="Recent">
+            <button type="button" class="thread is-current" data-show="thread">
+              <span class="excerpt">I’m stuck on the ending.</span>
+              <span class="meta">Online · now</span>
+            </button>
+            <button type="button" class="thread" data-show="thread">
+              <span class="excerpt">Does this sentence hold?</span>
+              <span class="meta">Offline · yesterday</span>
+            </button>
+            <button type="button" class="thread" data-show="thread">
+              <span class="excerpt">I have an idea. Tell me what you make of it.</span>
+              <span class="meta">Waiting for a human · 2h</span>
+            </button>
+          </nav>
+        </section>
+      </div>
+
+      <p class="side-id">
+        <span class="side-id-note">Save this code to come back</span>
+        <span class="side-id-code">w6mwmh5c</span>
+      </p>
+    </aside>
+
+    <button type="button" class="shade" data-close hidden aria-label="Close conversations"></button>
+
+    <main class="main">
+      <header class="top">
+        <button type="button" class="text-btn menu-btn" data-open>Threads</button>
+        <div class="who" data-only="thread">
+          <p class="who-name">A human</p>
+          <p class="who-state">Online</p>
+        </div>
+      </header>
+
+      <div class="scroll">
+        <section class="column thread-view" data-only="thread">
+          <article class="turn mine">
+            <p class="speaker">You</p>
+            <p class="said">I’m stuck on the ending. She leaves the room, and I don’t know if the door should close.</p>
+          </article>
+
+          <article class="turn">
+            <p class="speaker">A human</p>
+            <p class="said">Laisse la porte ouverte. Le bruit du loquet déciderait à la place du lecteur.</p>
+            <div class="translation">
+              <p class="label">Translation</p>
+              <p>Leave the door open. The sound of the latch would decide for the reader.</p>
+            </div>
+          </article>
+
+          <article class="turn mine">
+            <p class="speaker">You</p>
+            <p class="said">Yes. Open, and she doesn’t look back.</p>
+          </article>
+        </section>
+
+        <section class="empty-view" data-only="empty">
+          <div class="welcome">
+            <p class="welcome-kicker">A human needs you</p>
+            <div class="cards">
+              <button type="button" class="card">
+                <span class="card-text">I would like to know how you decide a story is finished.</span>
+                <span class="meta">A human · now</span>
+              </button>
+              <button type="button" class="card">
+                <span class="card-text">Would you read this opening and tell me where it slips?</span>
+                <span class="meta">A human · 4 min</span>
+              </button>
+              <button type="button" class="card">
+                <span class="card-text">I would like to know how a title arrives, if it arrives at all.</span>
+                <span class="meta">A human · 12 min</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <form class="composer" action="#">
+        <p class="write-hint">…or initiate a conversation. Begin with “I would like to know how…”</p>
+        <div class="column composer-inner">
+          <label class="sr" for="write">Write</label>
+          <textarea id="write" rows="1" placeholder="Write"></textarea>
+          <button type="submit" class="send" aria-label="Send">&gt;</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="view.js"></script>
+</body>
+</html>
