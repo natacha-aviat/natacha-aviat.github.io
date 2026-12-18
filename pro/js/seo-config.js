@@ -522,6 +522,32 @@ const SEO_CONFIG = {
                 aiUseCase: 'Browse ANY meetings from today through August'
             }
         },
+        'fiche-diskuti': {
+            fr: {
+                title: 'diskuti — Une conversation avec un humain | Natacha Aviat',
+                description: 'Chat web où l\'autre côté est toujours une personne. Vous écrivez ; un humain répond.',
+                keywords: 'diskuti, conversation humaine, chat, créativité',
+                ogType: 'product',
+                ogImage: 'https://natacha-aviat.github.io/pro/images/diskuti.svg',
+                price: 0,
+                aiProductType: 'Application web',
+                aiPrice: 'En ligne',
+                aiTechnologies: 'Vercel, Supabase, JavaScript',
+                aiUseCase: 'Écrire à un inconnu humain avec le geste d\'un chat'
+            },
+            en: {
+                title: 'diskuti — A conversation with a human | Natacha Aviat',
+                description: 'Web chat where the other side is always a person. You write; a human answers.',
+                keywords: 'diskuti, human conversation, chat, creativity',
+                ogType: 'product',
+                ogImage: 'https://natacha-aviat.github.io/pro/images/diskuti.svg',
+                price: 0,
+                aiProductType: 'Web application',
+                aiPrice: 'Live',
+                aiTechnologies: 'Vercel, Supabase, JavaScript',
+                aiUseCase: 'Write to a human stranger with the gesture of a chat'
+            }
+        },
         'fiche-optimisation-tournees': {
             fr: {
                 title: 'Outil d\'Optimisation de Tournées Logistiques | Gratuit - Natacha Aviat',
@@ -634,7 +660,9 @@ const FICHE_MAPPING = {
     'fiche-decimalclock.html': { fr: 'fiches/fiche-decimalclock.html', en: 'en/fiches/sheet-decimalclock.html' },
     'sheet-decimalclock.html': { fr: 'fiches/fiche-decimalclock.html', en: 'en/fiches/sheet-decimalclock.html' },
     'fiche-agenda-any.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' },
-    'sheet-any-agenda.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' }
+    'sheet-any-agenda.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' },
+    'fiche-diskuti.html': { fr: 'fiches/fiche-diskuti.html', en: 'en/fiches/sheet-diskuti.html' },
+    'sheet-diskuti.html': { fr: 'fiches/fiche-diskuti.html', en: 'en/fiches/sheet-diskuti.html' }
 };
 
 // Export pour utilisation dans d'autres fichiers

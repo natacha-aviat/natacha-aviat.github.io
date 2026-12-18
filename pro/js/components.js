@@ -249,7 +249,9 @@ function getLanguageSwitchUrl(targetLang) {
         'fiche-decimalclock.html': { fr: 'fiches/fiche-decimalclock.html', en: 'en/fiches/sheet-decimalclock.html' },
         'sheet-decimalclock.html': { fr: 'fiches/fiche-decimalclock.html', en: 'en/fiches/sheet-decimalclock.html' },
         'fiche-agenda-any.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' },
-        'sheet-any-agenda.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' }
+        'sheet-any-agenda.html': { fr: 'fiches/fiche-agenda-any.html', en: 'en/fiches/sheet-any-agenda.html' },
+        'fiche-diskuti.html': { fr: 'fiches/fiche-diskuti.html', en: 'en/fiches/sheet-diskuti.html' },
+        'sheet-diskuti.html': { fr: 'fiches/fiche-diskuti.html', en: 'en/fiches/sheet-diskuti.html' }
     };
     
     let targetPage = '';
