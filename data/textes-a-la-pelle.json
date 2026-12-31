@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30T13:54:16.082Z",
+  "updatedAt": "2026-12-31T14:07:31.045Z",
   "source": "https://textes-a-la-pelle.fr/",
   "filterOptions": [
     {
       "group": "",
       "value": "",
-      "label": "tout afficher (131)"
+      "label": "tout afficher (115)"
     },
     {
       "group": "type de texte :",
@@ -16,11 +16,6 @@
       "group": "type de texte :",
       "value": "format_bande dessinée",
       "label": "bande dessinée (2)"
-    },
-    {
-      "group": "type de texte :",
-      "value": "format_carnet",
-      "label": "carnet (1)"
     },
     {
       "group": "type de texte :",
@@ -60,17 +55,17 @@
     {
       "group": "type de texte :",
       "value": "format_journal",
-      "label": "journal (2)"
+      "label": "journal (1)"
     },
     {
       "group": "type de texte :",
       "value": "format_lettre",
-      "label": "lettre (5)"
+      "label": "lettre (4)"
     },
     {
       "group": "type de texte :",
       "value": "format_nouvelle",
-      "label": "nouvelle (80)"
+      "label": "nouvelle (71)"
     },
     {
       "group": "type de texte :",
@@ -85,7 +80,7 @@
     {
       "group": "type de texte :",
       "value": "format_poème",
-      "label": "poème (39)"
+      "label": "poème (34)"
     },
     {
       "group": "type de texte :",
@@ -95,7 +90,7 @@
     {
       "group": "type de texte :",
       "value": "format_récit",
-      "label": "récit (7)"
+      "label": "récit (6)"
     },
     {
       "group": "type de texte :",
@@ -115,7 +110,7 @@
     {
       "group": "type de texte :",
       "value": "format_roman",
-      "label": "roman (7)"
+      "label": "roman (6)"
     },
     {
       "group": "type de texte :",
@@ -135,17 +130,17 @@
     {
       "group": "type de texte :",
       "value": "format_texte",
-      "label": "texte (20)"
+      "label": "texte (15)"
     },
     {
       "group": "genre littéraire :",
       "value": "genre_fantastique",
-      "label": "fantastique (6)"
+      "label": "fantastique (4)"
     },
     {
       "group": "genre littéraire :",
       "value": "genre_fantasy",
-      "label": "fantasy (4)"
+      "label": "fantasy (3)"
     },
     {
       "group": "genre littéraire :",
@@ -155,7 +150,7 @@
     {
       "group": "genre littéraire :",
       "value": "genre_policier",
-      "label": "policier (6)"
+      "label": "policier (5)"
     },
     {
       "group": "genre littéraire :",
@@ -170,15 +165,39 @@
     {
       "group": "genre littéraire :",
       "value": "genre_science-fiction",
-      "label": "science-fiction (6)"
+      "label": "science-fiction (4)"
     },
     {
       "group": "genre littéraire :",
       "value": "genre_thriller",
-      "label": "thriller (3)"
+      "label": "thriller (2)"
     }
   ],
   "announcements": [
+    {
+      "id": "5176",
+      "publisher": "Association Société des Écrivains de Vendée",
+      "title": "Concours de nouvelles 2026-2027",
+      "url": "https://ecrivainsvendee.wordpress.com/concours-de-nouvelles/",
+      "image": "/assets/screenshots/5176.png",
+      "tags": [
+        "format_nouvelle"
+      ],
+      "added": "il y a 15 heures",
+      "addedAt": "2026-12-30T23:07:31.046Z",
+      "deadline": "28/02/2027",
+      "deadlineAt": "2027-02-28T00:00:00.000Z",
+      "audience": "18 ans minimum",
+      "audienceCategories": [
+        "audience_18_plus",
+        "audience_no_geo_constraint"
+      ],
+      "fee": "10 €",
+      "feeCategory": "fee_1_10",
+      "theme": "Mémoires d’un banc.",
+      "length": "1 800-2 200 mots",
+      "reward": "300 €, 150 €, 100 €, 50 € x 2, publication sur le site"
+    },
     {
       "id": "5170",
       "publisher": "Maison de la francophonie de Manosque",
@@ -188,8 +207,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 1 jour",
-      "addedAt": "2026-12-29T13:54:16.083Z",
+      "added": "il y a 2 jours",
+      "addedAt": "2026-12-29T14:07:31.046Z",
       "deadline": "01/02/2027",
       "deadlineAt": "2027-02-01T00:00:00.000Z",
       "audience": "12 ans minimum, résidents de la Région Provence, Alpes, Côte d’Azur",
@@ -212,8 +231,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 1 jour",
-      "addedAt": "2026-12-29T13:54:16.083Z",
+      "added": "il y a 2 jours",
+      "addedAt": "2026-12-29T14:07:31.046Z",
       "deadline": "15/03/2027",
       "deadlineAt": "2027-03-15T00:00:00.000Z",
       "audience": "Tous",
@@ -238,8 +257,8 @@
         "format_récit",
         "format_texte"
       ],
-      "added": "il y a 2 jours",
-      "addedAt": "2026-12-28T13:54:16.083Z",
+      "added": "il y a 3 jours",
+      "addedAt": "2026-12-28T14:07:31.046Z",
       "deadline": "31/05/2027",
       "deadlineAt": "2027-05-31T00:00:00.000Z",
       "audience": "Tous",
@@ -264,8 +283,8 @@
         "format_nouvelle",
         "format_poème"
       ],
-      "added": "il y a 3 jours",
-      "addedAt": "2026-12-27T13:54:16.083Z",
+      "added": "il y a 4 jours",
+      "addedAt": "2026-12-27T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -288,8 +307,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 4 jours",
-      "addedAt": "2026-12-26T13:54:16.083Z",
+      "added": "il y a 5 jours",
+      "addedAt": "2026-12-26T14:07:31.046Z",
       "deadline": "20/02/2027",
       "deadlineAt": "2027-02-20T00:00:00.000Z",
       "audience": "Tous",
@@ -314,8 +333,8 @@
         "genre_policier",
         "genre_thriller"
       ],
-      "added": "il y a 5 jours",
-      "addedAt": "2026-12-25T13:54:16.083Z",
+      "added": "il y a 6 jours",
+      "addedAt": "2026-12-25T14:07:31.046Z",
       "deadline": "14/02/2027",
       "deadlineAt": "2027-02-14T00:00:00.000Z",
       "audience": "Tous",
@@ -338,8 +357,8 @@
       "tags": [
         "format_texte"
       ],
-      "added": "il y a 6 jours",
-      "addedAt": "2026-12-24T13:54:16.083Z",
+      "added": "il y a 7 jours",
+      "addedAt": "2026-12-24T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -362,8 +381,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 7 jours",
-      "addedAt": "2026-12-23T13:54:16.083Z",
+      "added": "il y a 8 jours",
+      "addedAt": "2026-12-23T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -386,8 +405,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 8 jours",
-      "addedAt": "2026-12-22T13:54:16.083Z",
+      "added": "il y a 9 jours",
+      "addedAt": "2026-12-22T14:07:31.046Z",
       "deadline": "07/02/2027",
       "deadlineAt": "2027-02-07T00:00:00.000Z",
       "audience": "Étudiants ou personnels à l'Université Bretagne Sud,",
@@ -411,8 +430,8 @@
         "format_poème",
         "format_texte"
       ],
-      "added": "il y a 9 jours",
-      "addedAt": "2026-12-21T13:54:16.083Z",
+      "added": "il y a 10 jours",
+      "addedAt": "2026-12-21T14:07:31.046Z",
       "deadline": "18/01/2027",
       "deadlineAt": "2027-01-18T00:00:00.000Z",
       "audience": "Tous, résidents canadiens en priorité",
@@ -435,8 +454,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 10 jours",
-      "addedAt": "2026-12-20T13:54:16.083Z",
+      "added": "il y a 11 jours",
+      "addedAt": "2026-12-20T14:07:31.046Z",
       "deadline": "15/03/2027",
       "deadlineAt": "2027-03-15T00:00:00.000Z",
       "audience": "11 ans minimum, écrivains amateurs non édités (autoédition acceptée)",
@@ -459,8 +478,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 10 jours",
-      "addedAt": "2026-12-20T13:54:16.083Z",
+      "added": "il y a 11 jours",
+      "addedAt": "2026-12-20T14:07:31.046Z",
       "deadline": "24/01/2027",
       "deadlineAt": "2027-01-24T00:00:00.000Z",
       "audience": "Tous",
@@ -483,8 +502,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 11 jours",
-      "addedAt": "2026-12-19T13:54:16.083Z",
+      "added": "il y a 12 jours",
+      "addedAt": "2026-12-19T14:07:31.046Z",
       "deadline": "11/01/2027",
       "deadlineAt": "2027-01-11T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -510,8 +529,8 @@
         "format_récit",
         "format_texte"
       ],
-      "added": "il y a 11 jours",
-      "addedAt": "2026-12-19T13:54:16.083Z",
+      "added": "il y a 12 jours",
+      "addedAt": "2026-12-19T14:07:31.046Z",
       "deadline": "10/01/2027",
       "deadlineAt": "2027-01-10T00:00:00.000Z",
       "audience": "Tous",
@@ -534,8 +553,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 12 jours",
-      "addedAt": "2026-12-18T13:54:16.083Z",
+      "added": "il y a 13 jours",
+      "addedAt": "2026-12-18T14:07:31.046Z",
       "deadline": "07/01/2027",
       "deadlineAt": "2027-01-07T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -558,8 +577,8 @@
       "tags": [
         "format_texte"
       ],
-      "added": "il y a 12 jours",
-      "addedAt": "2026-12-18T13:54:16.083Z",
+      "added": "il y a 13 jours",
+      "addedAt": "2026-12-18T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "tous",
@@ -582,8 +601,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 13 jours",
-      "addedAt": "2026-12-17T13:54:16.083Z",
+      "added": "il y a 14 jours",
+      "addedAt": "2026-12-17T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Tous",
@@ -606,8 +625,8 @@
       "tags": [
         "format_roman"
       ],
-      "added": "il y a 13 jours",
-      "addedAt": "2026-12-17T13:54:16.083Z",
+      "added": "il y a 14 jours",
+      "addedAt": "2026-12-17T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "18 ans minimum, résidents de Normandie",
@@ -630,8 +649,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 14 jours",
-      "addedAt": "2026-12-16T13:54:16.083Z",
+      "added": "il y a 15 jours",
+      "addedAt": "2026-12-16T14:07:31.046Z",
       "deadline": "20/02/2027",
       "deadlineAt": "2027-02-20T00:00:00.000Z",
       "audience": "Tous, individuel ou scolaire",
@@ -658,8 +677,8 @@
         "format_recueil de poèmes",
         "format_roman"
       ],
-      "added": "il y a 15 jours",
-      "addedAt": "2026-12-15T13:54:16.083Z",
+      "added": "il y a 16 jours",
+      "addedAt": "2026-12-15T14:07:31.046Z",
       "deadline": "20/01/2027",
       "deadlineAt": "2027-01-20T00:00:00.000Z",
       "audience": "Auteurs d'ouvrages imprimés et publiés par une maison d'édition en langue française dans l'année précédente",
@@ -683,8 +702,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 15 jours",
-      "addedAt": "2026-12-15T13:54:16.083Z",
+      "added": "il y a 16 jours",
+      "addedAt": "2026-12-15T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Tous",
@@ -708,8 +727,8 @@
         "format_nouvelle",
         "format_poème"
       ],
-      "added": "il y a 16 jours",
-      "addedAt": "2026-12-14T13:54:16.083Z",
+      "added": "il y a 17 jours",
+      "addedAt": "2026-12-14T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -732,8 +751,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 16 jours",
-      "addedAt": "2026-12-14T13:54:16.083Z",
+      "added": "il y a 17 jours",
+      "addedAt": "2026-12-14T14:07:31.046Z",
       "deadline": "18/01/2027",
       "deadlineAt": "2027-01-18T00:00:00.000Z",
       "audience": "Lycéens de 2nde, 1ère et Terminale du Grand Est",
@@ -756,8 +775,8 @@
       "tags": [
         "format_recueil de poème"
       ],
-      "added": "il y a 17 jours",
-      "addedAt": "2026-12-13T13:54:16.083Z",
+      "added": "il y a 18 jours",
+      "addedAt": "2026-12-13T14:07:31.046Z",
       "deadline": "25/01/2027",
       "deadlineAt": "2027-01-25T00:00:00.000Z",
       "audience": "35 ans maximum au moment de la publication, résidents d'Amérique du Nord",
@@ -781,8 +800,8 @@
         "format_nouvelle",
         "genre_science-fiction"
       ],
-      "added": "il y a 18 jours",
-      "addedAt": "2026-12-12T13:54:16.083Z",
+      "added": "il y a 19 jours",
+      "addedAt": "2026-12-12T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -806,8 +825,8 @@
         "format_nouvelle",
         "genre_policier"
       ],
-      "added": "il y a 18 jours",
-      "addedAt": "2026-12-12T13:54:16.083Z",
+      "added": "il y a 19 jours",
+      "addedAt": "2026-12-12T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "Lycéens de 15 à 18 ans, individuel ou collectif",
@@ -830,8 +849,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 19 jours",
-      "addedAt": "2026-12-11T13:54:16.083Z",
+      "added": "il y a 20 jours",
+      "addedAt": "2026-12-11T14:07:31.046Z",
       "deadline": "21/06/2027",
       "deadlineAt": "2027-06-21T00:00:00.000Z",
       "audience": "Élèves des collèges et lycées des Hauts-de-France",
@@ -854,8 +873,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 19 jours",
-      "addedAt": "2026-12-11T13:54:16.083Z",
+      "added": "il y a 20 jours",
+      "addedAt": "2026-12-11T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "Résidents de France métropolitaine, individuel ou scolaire",
@@ -879,8 +898,8 @@
         "format_nouvelle",
         "format_poème"
       ],
-      "added": "il y a 20 jours",
-      "addedAt": "2026-12-10T13:54:16.083Z",
+      "added": "il y a 21 jours",
+      "addedAt": "2026-12-10T14:07:31.046Z",
       "deadline": "21/06/2027",
       "deadlineAt": "2027-06-21T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -904,8 +923,8 @@
         "format_pièce de théâtre",
         "genre_jeunesse"
       ],
-      "added": "il y a 20 jours",
-      "addedAt": "2026-12-10T13:54:16.083Z",
+      "added": "il y a 21 jours",
+      "addedAt": "2026-12-10T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "Autrice, auteur de théâtre ayant déjà été publié.e à compte d'éditeur",
@@ -929,8 +948,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 21 jours",
-      "addedAt": "2026-12-09T13:54:16.083Z",
+      "added": "il y a 22 jours",
+      "addedAt": "2026-12-09T14:07:31.046Z",
       "deadline": "10/01/2027",
       "deadlineAt": "2027-01-10T00:00:00.000Z",
       "audience": "15-18 ans",
@@ -953,8 +972,8 @@
       "tags": [
         "format_texte"
       ],
-      "added": "il y a 21 jours",
-      "addedAt": "2026-12-09T13:54:16.083Z",
+      "added": "il y a 22 jours",
+      "addedAt": "2026-12-09T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "Tous",
@@ -977,8 +996,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 22 jours",
-      "addedAt": "2026-12-08T13:54:16.083Z",
+      "added": "il y a 23 jours",
+      "addedAt": "2026-12-08T14:07:31.046Z",
       "deadline": "01/01/2027",
       "deadlineAt": "2027-01-01T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1001,8 +1020,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 22 jours",
-      "addedAt": "2026-12-08T13:54:16.083Z",
+      "added": "il y a 23 jours",
+      "addedAt": "2026-12-08T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "Résidents de France",
@@ -1025,8 +1044,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 23 jours",
-      "addedAt": "2026-12-07T13:54:16.083Z",
+      "added": "il y a 24 jours",
+      "addedAt": "2026-12-07T14:07:31.046Z",
       "deadline": "04/02/2027",
       "deadlineAt": "2027-02-04T00:00:00.000Z",
       "audience": "Tous",
@@ -1041,30 +1060,6 @@
       "reward": "Prix, édition d’un recueil des textes sélectionnés (entre 15 et 20) et d’un CD des enregistrements des textes occitans, livres, cadeaux culturels et objets offerts par nos collectivités territoriales"
     },
     {
-      "id": "5125",
-      "publisher": "Association de Littérature et de Poésie des Savoie, Ville d'Annecy",
-      "title": "Concours de poésie d'Annecy - Printemps des Poètes 2027",
-      "url": "https://alps-annecy-poesie.fr/concours-de-poesie/",
-      "image": "/assets/screenshots/5125.png",
-      "tags": [
-        "format_poème"
-      ],
-      "added": "il y a 24 jours",
-      "addedAt": "2026-12-06T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "La poésie : zones d'action.",
-      "length": "30 lignes maximum",
-      "reward": "Prix, publication en recueil, exemplaire offert, lecture publique des poèmes primés au salon des poésies d'Annecy le 13 mars 2027"
-    },
-    {
       "id": "5138",
       "publisher": "Institut National des Langues et Civilisations Orientales",
       "title": "Concours de nouvelles - Concours de la nouvelle plurilingue Inalco 2027",
@@ -1074,8 +1069,8 @@
         "format_écriture numérique",
         "format_nouvelle"
       ],
-      "added": "il y a 24 jours",
-      "addedAt": "2026-12-06T13:54:16.083Z",
+      "added": "il y a 25 jours",
+      "addedAt": "2026-12-06T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Étudiants de moins de 35 ans",
@@ -1099,8 +1094,8 @@
         "format_nouvelle",
         "genre_fantastique"
       ],
-      "added": "il y a 24 jours",
-      "addedAt": "2026-12-06T13:54:16.083Z",
+      "added": "il y a 25 jours",
+      "addedAt": "2026-12-06T14:07:31.046Z",
       "deadline": "01/03/2027",
       "deadlineAt": "2027-03-01T00:00:00.000Z",
       "audience": "14 ans minimum",
@@ -1129,8 +1124,8 @@
         "format_slam",
         "format_texte"
       ],
-      "added": "il y a 25 jours",
-      "addedAt": "2026-12-05T13:54:16.083Z",
+      "added": "il y a 26 jours",
+      "addedAt": "2026-12-05T14:07:31.046Z",
       "deadline": "10/01/2027",
       "deadlineAt": "2027-01-10T00:00:00.000Z",
       "audience": "Tous",
@@ -1153,8 +1148,8 @@
       "tags": [
         "format_pièce de théâtre"
       ],
-      "added": "il y a 25 jours",
-      "addedAt": "2026-12-05T13:54:16.083Z",
+      "added": "il y a 26 jours",
+      "addedAt": "2026-12-05T14:07:31.046Z",
       "deadline": "10/01/2027",
       "deadlineAt": "2027-01-10T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1183,8 +1178,8 @@
         "genre_science-fiction",
         "genre_thriller"
       ],
-      "added": "il y a 26 jours",
-      "addedAt": "2026-12-04T13:54:16.083Z",
+      "added": "il y a 27 jours",
+      "addedAt": "2026-12-04T14:07:31.046Z",
       "deadline": "21/06/2027",
       "deadlineAt": "2027-06-21T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1207,8 +1202,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 26 jours",
-      "addedAt": "2026-12-04T13:54:16.083Z",
+      "added": "il y a 27 jours",
+      "addedAt": "2026-12-04T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1234,8 +1229,8 @@
         "genre_fantasy",
         "genre_science-fiction"
       ],
-      "added": "il y a 27 jours",
-      "addedAt": "2026-12-03T13:54:16.083Z",
+      "added": "il y a 28 jours",
+      "addedAt": "2026-12-03T14:07:31.046Z",
       "deadline": "05/01/2027",
       "deadlineAt": "2027-01-05T00:00:00.000Z",
       "audience": "15 ans minimum",
@@ -1250,30 +1245,6 @@
       "reward": "Prix, lecture publique, lots"
     },
     {
-      "id": "5121",
-      "publisher": "Commune de Saint-Pierre-du-Mont",
-      "title": "Concours de nouvelles - Les Nouvelles du Mont 2027",
-      "url": "https://saintpierredumont.fr/evenement/concours-de-nouvelles-2027",
-      "image": "/assets/screenshots/5121.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 27 jours",
-      "addedAt": "2026-12-03T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "18 ans minimum ou collégiens de l’agglomération du Marsan, résidents de Nouvelle-Aquitaine et d'Occitanie",
-      "audienceCategories": [
-        "geo_nouvelle_aquitaine",
-        "audience_18_plus"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Un rêve pour demain.",
-      "length": "3-15 pages",
-      "reward": "Prix, lots, publication sur le site"
-    },
-    {
       "id": "5130",
       "publisher": "La Lyre Fréventine",
       "title": "Concours de poésie",
@@ -1282,8 +1253,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 27 jours",
-      "addedAt": "2026-12-03T13:54:16.083Z",
+      "added": "il y a 28 jours",
+      "addedAt": "2026-12-03T14:07:31.046Z",
       "deadline": "12/02/2027",
       "deadlineAt": "2027-02-12T00:00:00.000Z",
       "audience": "Tous",
@@ -1298,54 +1269,6 @@
       "reward": "Prix, remise de diplômes"
     },
     {
-      "id": "5122",
-      "publisher": "Bibliothèque publique d'information, Lettre Zola",
-      "title": "Concours de micronouvelles - Écrire le réel",
-      "url": "https://www.bpi.fr/ecrire-le-reel-le-concours-de-micronouvelles-de-la-bpi-et-de-lettre-zola/",
-      "image": "/assets/screenshots/5122.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 28 jours",
-      "addedAt": "2026-12-02T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "13 ans minimum",
-      "audienceCategories": [
-        "audience_minors_and_up",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Proposer une suite à l'incipit de Blandine Rinkel (Lettre Zola) : « Contre ma paume, mon portable entre en ébullition. La machine vibre, comme un animal qui frémit en rêvant, et je dois parfois la cacher sous ma jambe pour en étouffer l'agitation. »",
-      "length": "5 000 sec maximum",
-      "reward": "300 €, 200 €, 100 €, 30, 20 ou 10 numéros de Lettre Zola, abonnements à Lettre Zola, publication des textes lauréats sur les sites de la Bpi et de Lettre Zola"
-    },
-    {
-      "id": "5131",
-      "publisher": "Journal Quinzaines",
-      "title": "Concours de nouvelles",
-      "url": "https://www.linkedin.com/posts/concours-decriture-essayez-vous-%C3%A0-share-7533192676666417152-rO1x/",
-      "image": "/assets/screenshots/5131.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 28 jours",
-      "addedAt": "2026-12-02T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "17 ans minimum",
-      "audienceCategories": [
-        "audience_minors_and_up",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Commencer par cet incipit : « C'était un lundi, je crois. ».",
-      "length": "5 000-7 300 sec",
-      "reward": "Publication"
-    },
-    {
       "id": "5119",
       "publisher": "Éditions associatives de La Crypte",
       "title": "Concours de poésie - Prix de la Crypte 2027",
@@ -1354,8 +1277,8 @@
       "tags": [
         "format_poème"
       ],
-      "added": "il y a 29 jours",
-      "addedAt": "2026-12-01T13:54:16.083Z",
+      "added": "il y a 1 mois",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "01/01/2027",
       "deadlineAt": "2027-01-01T00:00:00.000Z",
       "audience": "30 ans maximum, auteurs n'ayant jamais été publié·e par un éditeur professionnel (à compte d'auteur ou d'éditeur)",
@@ -1381,7 +1304,7 @@
         "genre_policier"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous les auteurs n'ayant jamais publié de roman ou recueil de nouvelles",
@@ -1398,30 +1321,6 @@
       "reward": "Prix, publication en recueil"
     },
     {
-      "id": "5116",
-      "publisher": "Fanzine Débandade",
-      "title": "Appel à textes",
-      "url": "https://debandade.substack.com/p/appel-a-textes",
-      "image": "/assets/screenshots/5116.png",
-      "tags": [
-        "format_texte"
-      ],
-      "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Libre.",
-      "length": "5 000 mots",
-      "reward": "Publication dans le fanzine"
-    },
-    {
       "id": "5110",
       "publisher": "Médiathèque L'Odyssée, Médiathèques de l'Agglo du Pays de Dreux",
       "title": "Concours de nouvelles",
@@ -1431,7 +1330,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "23/01/2027",
       "deadlineAt": "2027-01-23T00:00:00.000Z",
       "audience": "8 ans minimum, individuel, collectif ou scolaire",
@@ -1457,7 +1356,7 @@
         "format_slam"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "08/01/2027",
       "deadlineAt": "2027-01-08T00:00:00.000Z",
       "audience": "Tous, individuel, collectif ou scolaire",
@@ -1481,7 +1380,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -1505,7 +1404,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "18/01/2027",
       "deadlineAt": "2027-01-18T00:00:00.000Z",
       "audience": "Auteurs amateurs",
@@ -1530,7 +1429,7 @@
         "genre_romance"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "Tous (site cependant déconseillé aux mineurs et aux âmes sensibles)",
@@ -1554,7 +1453,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "03/01/2027",
       "deadlineAt": "2027-01-03T00:00:00.000Z",
       "audience": "Tous",
@@ -1578,7 +1477,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "08/05/2027",
       "deadlineAt": "2027-05-08T00:00:00.000Z",
       "audience": "10-99 ans",
@@ -1602,7 +1501,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "18 ans minimum, auteurs amateurs francophones",
@@ -1626,7 +1525,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "Tous",
@@ -1651,7 +1550,7 @@
         "genre_science-fiction"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Tous",
@@ -1675,7 +1574,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "15/05/2027",
       "deadlineAt": "2027-05-15T00:00:00.000Z",
       "audience": "15 ans minimum",
@@ -1699,7 +1598,7 @@
         "format_récit"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "07/02/2027",
       "deadlineAt": "2027-02-07T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1723,7 +1622,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "20/02/2027",
       "deadlineAt": "2027-02-20T00:00:00.000Z",
       "audience": "Tous",
@@ -1750,7 +1649,7 @@
         "format_récit"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "28/01/2027",
       "deadlineAt": "2027-01-28T00:00:00.000Z",
       "audience": "Jeunes de 16 à 26 ans (leur date de naissance doit être comprise entre le 28 janvier 2000 et le 28 janvier 2011)",
@@ -1774,7 +1673,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -1798,7 +1697,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "20/03/2027",
       "deadlineAt": "2027-03-20T00:00:00.000Z",
       "audience": "Tous",
@@ -1822,7 +1721,7 @@
         "format_texte"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "Tous",
@@ -1848,7 +1747,7 @@
         "format_poème"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -1875,7 +1774,7 @@
         "format_poème"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "17/04/2027",
       "deadlineAt": "2027-04-17T00:00:00.000Z",
       "audience": "15-18 ans",
@@ -1899,7 +1798,7 @@
         "format_pièce de théâtre"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "30/04/2027",
       "deadlineAt": "2027-04-30T00:00:00.000Z",
       "audience": "Auteurs dramatiques peu connus, qui ont peu écrit ou qu’ils aimeraient écrire leur première pièce de théâtre",
@@ -1923,7 +1822,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "22/04/2027",
       "deadlineAt": "2027-04-22T00:00:00.000Z",
       "audience": "Tous",
@@ -1947,7 +1846,7 @@
         "format_roman"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "20/01/2027",
       "deadlineAt": "2027-01-20T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -1971,7 +1870,7 @@
         "format_poème"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -1995,7 +1894,7 @@
         "format_poème"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "16/01/2027",
       "deadlineAt": "2027-01-16T00:00:00.000Z",
       "audience": "Tous",
@@ -2019,7 +1918,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "08/03/2027",
       "deadlineAt": "2027-03-08T00:00:00.000Z",
       "audience": "16 ans minimum",
@@ -2049,7 +1948,7 @@
         "format_slam"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "20/02/2027",
       "deadlineAt": "2027-02-20T00:00:00.000Z",
       "audience": "8 ans minimum, individuel, collectif ou scolaire",
@@ -2073,7 +1972,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Tous, individuel ou collectif",
@@ -2097,7 +1996,7 @@
         "format_récit"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "28/02/2027",
       "deadlineAt": "2027-02-28T00:00:00.000Z",
       "audience": "13-113 ans",
@@ -2123,7 +2022,7 @@
         "format_recueil de poèmes"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "05/01/2027",
       "deadlineAt": "2027-01-05T00:00:00.000Z",
       "audience": "Tous",
@@ -2147,7 +2046,7 @@
         "format_lettre"
       ],
       "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "addedAt": "2026-12-01T14:07:31.046Z",
       "deadline": "12/03/2027",
       "deadlineAt": "2027-03-12T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2170,8 +2069,8 @@
       "tags": [
         "format_nouvelle"
       ],
-      "added": "il y a 1 mois",
-      "addedAt": "2026-11-30T13:54:16.083Z",
+      "added": "il y a 2 mois",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "01/03/2027",
       "deadlineAt": "2027-03-01T00:00:00.000Z",
       "audience": "15 ans minimum, résidents de Clamecy ou dans un rayon de 100 km autour de Clamecy",
@@ -2195,7 +2094,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "11 ans minimum",
@@ -2219,7 +2118,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -2243,7 +2142,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "01/07/2027",
       "deadlineAt": "2027-07-01T00:00:00.000Z",
       "audience": "Tous",
@@ -2267,7 +2166,7 @@
         "format_fiction"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "30/06/2027",
       "deadlineAt": "2027-06-30T00:00:00.000Z",
       "audience": "8 ans minimum, résidents d'Alsace, individuel ou collectif",
@@ -2282,33 +2181,6 @@
       "reward": "Prix, chèques culture de 150 €, 100 € x 3, 80 € x 2, 50 € x 2, publication des nouvelles lauréates dans un recueil"
     },
     {
-      "id": "5049",
-      "publisher": "Médiathèque du Haut-Allier Margeride de Langogne",
-      "title": "Concours de nouvelles et de dessins - Festival national de science-fiction Mycéliades 2027",
-      "url": "https://biblio.lozere.fr/le-reseau-les-mediatheques/le-reseau/margeride/mediatheque-du-haut-allier/nos-rubriques/toutes-les-actus/concours-de-nouvelles-et-de-dessins-sur-le-theme-monstres-et-creatures",
-      "image": "/assets/screenshots/5049.png",
-      "tags": [
-        "format_nouvelle",
-        "genre_fantastique",
-        "genre_fantasy",
-        "genre_science-fiction"
-      ],
-      "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Monstres et créatures.",
-      "length": "6 pages maximum",
-      "reward": "Prix, livres"
-    },
-    {
       "id": "5048",
       "publisher": "Bibliothèque François Mitterrand d'Ambarès-et-Lagrave",
       "title": "Concours de nouvelles",
@@ -2318,7 +2190,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "Tous, individuel, collectif ou scolaire",
@@ -2346,7 +2218,7 @@
         "format_poème"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "12/03/2027",
       "deadlineAt": "2027-03-12T00:00:00.000Z",
       "audience": "Adultes non professionnels, jeunes, individuel, collectif ou scolaire",
@@ -2371,7 +2243,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "28/02/2027",
       "deadlineAt": "2027-02-28T00:00:00.000Z",
       "audience": "18 ans minimum, résidents de France métropolitaine",
@@ -2395,7 +2267,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "15/04/2027",
       "deadlineAt": "2027-04-15T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2419,7 +2291,7 @@
         "format_roman"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "18 ans minimum, auteurs d'ouvrages publiés entre le 1er janvier 2026 et le 31 décembre 202",
@@ -2449,7 +2321,7 @@
         "format_témoignage"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "30/01/2027",
       "deadlineAt": "2027-01-30T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2473,7 +2345,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "04/01/2027",
       "deadlineAt": "2027-01-04T00:00:00.000Z",
       "audience": "18 ans minimum, résidents de France ou de Belgique",
@@ -2497,7 +2369,7 @@
         "format_poème"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -2525,7 +2397,7 @@
         "format_texte"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "10/04/2027",
       "deadlineAt": "2027-04-10T00:00:00.000Z",
       "audience": "18 ans maximum",
@@ -2550,7 +2422,7 @@
         "format_roman"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "15-25 ans",
@@ -2565,60 +2437,6 @@
       "reward": "Prix, 5 textes primés, échange avec un jury d'auteur.rices (conseils, outils pour poursuivre l'écriture)"
     },
     {
-      "id": "5038",
-      "publisher": "Librairie du Lucernaire Les petits pavés",
-      "title": "Concours de nouvelles du Lucernaire",
-      "url": "https://www.lucernaire.fr/librairie/",
-      "image": "/assets/screenshots/5038.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Démasqué(e).",
-      "length": "15 000 sec",
-      "reward": "Prix, places de théâtre, livres offerts par la librairie Albin Michel, édition en recueil collectif aux éditions Le Lys Bleu"
-    },
-    {
-      "id": "5032",
-      "publisher": "Éditions des Véliplanchistes, Association Scènes Francophones",
-      "title": "Appel à textes littéraires – Revue Soubresaut",
-      "url": "https://editionsveliplanchistes.fr/soubresaut-2-appel-a-textes/",
-      "image": "/assets/screenshots/5032.png",
-      "tags": [
-        "format_carnet",
-        "format_journal",
-        "format_lettre",
-        "format_nouvelle",
-        "format_poème",
-        "format_récit",
-        "format_texte"
-      ],
-      "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Dix ans après.",
-      "length": "7 500 sec maximum ou 12 000 sec maximum",
-      "reward": "Publication dans la revue, exemplaire offert"
-    },
-    {
       "id": "5025",
       "publisher": "Association Rivages Littéraires",
       "title": "Concours de nouvelles",
@@ -2628,7 +2446,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "04/01/2027",
       "deadlineAt": "2027-01-04T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2652,7 +2470,7 @@
         "format_fiction"
       ],
       "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
+      "addedAt": "2026-11-01T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2667,80 +2485,6 @@
       "reward": "Prix, cartes cadeaux"
     },
     {
-      "id": "5020",
-      "publisher": "Festivals en Pays de Haute Sarthe",
-      "title": "Appel à textes poétiques - Printemps des Poètes 2027",
-      "url": "http://kikloche.free.fr/Appel_a_textes_PDP2027.pdf",
-      "image": "/assets/screenshots/5020.png",
-      "tags": [
-        "format_poème"
-      ],
-      "added": "il y a 2 mois",
-      "addedAt": "2026-10-31T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "La Poésie : Zones d'action.",
-      "length": "1 page maximum",
-      "reward": "Publication"
-    },
-    {
-      "id": "5011",
-      "publisher": "Association RÉCITALIS",
-      "title": "Concours de nouvelles - Concours francophone de nouvelles 2027",
-      "url": "https://sites.google.com/view/recitalis/concours-2026-2027",
-      "image": "/assets/screenshots/5011.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "10 ans minimum",
-      "audienceCategories": [
-        "audience_minors_and_up",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "L'eau qui nous relie – Une histoire qui nous rassemble.",
-      "length": "2 500-6 000 sec",
-      "reward": "Prix, valise de voyage, livres, publication dans la revue"
-    },
-    {
-      "id": "5010",
-      "publisher": "Association Le Château des Livres, Maison d'édition associative La Bouinotte",
-      "title": "Concours d'écriture - 1er prix littéraire Éric Yung",
-      "url": "https://lechateaudeslivresmareuil41.myportfolio.com/reglement-prix-eric-yung",
-      "image": "/assets/screenshots/5010.png",
-      "tags": [
-        "format_roman",
-        "genre_policier",
-        "genre_thriller"
-      ],
-      "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "L'intrigue, ou une partie essentielle de l'intrigue, devra se dérouler dans le « Grand-Ouest ».",
-      "length": "140 000-300 000 sec",
-      "reward": "Contrat d'édition, distribution du roman lauréat dans les bibliothèques de la région"
-    },
-    {
       "id": "5009",
       "publisher": "Association Dis petite, Gaëlle Lavisse, Laurent Orsucci",
       "title": "Appel à textes - Festival francophone épistolaire des Hauts de France",
@@ -2753,7 +2497,7 @@
         "format_texte"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "01/06/2027",
       "deadlineAt": "2027-06-01T00:00:00.000Z",
       "audience": "18 ans maximum, individuel, scolaire ou collectif",
@@ -2777,7 +2521,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "15/01/2027",
       "deadlineAt": "2027-01-15T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2792,32 +2536,6 @@
       "reward": "150 €, prix remis lors du salon du livre de Grandcamp-Maisy le 08 mai 2027"
     },
     {
-      "id": "4993",
-      "publisher": "Association Science-Fiction et Fantastique en Périgord",
-      "title": "Concours de nouvelles - Prix Richard Bessière 2027",
-      "url": "https://sffp24.jimdofree.com/",
-      "image": "/assets/screenshots/4993.png",
-      "tags": [
-        "format_nouvelle",
-        "genre_fantastique",
-        "genre_science-fiction"
-      ],
-      "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Nous pensions que certaines choses étaient impossibles. Nous avions simplement oublié de les imaginer.",
-      "length": "25 000 sec",
-      "reward": "200 €, 100 €, 50 € x 2, publication dans un recueil chez un éditeur professionnel"
-    },
-    {
       "id": "4994",
       "publisher": "YBY éditions",
       "title": "Appel à textes - Nos imaginaires queers 🌈",
@@ -2828,7 +2546,7 @@
         "genre_fantasy"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -2853,7 +2571,7 @@
         "genre_policier"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "01/03/2027",
       "deadlineAt": "2027-03-01T00:00:00.000Z",
       "audience": "12 ans minimum",
@@ -2868,30 +2586,6 @@
       "reward": "Prix, lots, publication dans un recueil papier, exemplaire offert"
     },
     {
-      "id": "4970",
-      "publisher": "Association culturelle Plume en Voix",
-      "title": "Concours de nouvelles",
-      "url": "https://medium.com/@pagepev",
-      "image": "/assets/screenshots/4970.png",
-      "tags": [
-        "format_nouvelle"
-      ],
-      "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "18 ans minimum, résidents de France",
-      "audienceCategories": [
-        "geo_france",
-        "audience_18_plus"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Le choix.",
-      "length": "4 000-9 000 sec",
-      "reward": "Prix, bon d’achat-livres 50 €"
-    },
-    {
       "id": "4971",
       "publisher": "Association Gens du monde, Éditions .ene",
       "title": "Concours d'écriture 2027",
@@ -2904,7 +2598,7 @@
         "format_poème"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "10/01/2027",
       "deadlineAt": "2027-01-10T00:00:00.000Z",
       "audience": "Tous",
@@ -2931,7 +2625,7 @@
         "format_texte"
       ],
       "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "addedAt": "2026-10-02T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -2955,8 +2649,8 @@
         "format_bande dessinée",
         "format_nouvelle"
       ],
-      "added": "il y a 3 mois",
-      "addedAt": "2026-10-01T13:54:16.083Z",
+      "added": "il y a 4 mois",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "28/02/2027",
       "deadlineAt": "2027-02-28T00:00:00.000Z",
       "audience": "6 ans minimum",
@@ -2980,7 +2674,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 4 mois",
-      "addedAt": "2026-09-01T13:54:16.083Z",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "05/04/2027",
       "deadlineAt": "2027-04-05T00:00:00.000Z",
       "audience": "16 ans minimum",
@@ -3007,7 +2701,7 @@
         "format_texte"
       ],
       "added": "il y a 4 mois",
-      "addedAt": "2026-09-01T13:54:16.083Z",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "06/01/2027",
       "deadlineAt": "2027-01-06T00:00:00.000Z",
       "audience": "Tous, individuel, collectif (établissements scolaires, structures intergénérationnelles, hôpitaux)",
@@ -3031,7 +2725,7 @@
         "format_texte"
       ],
       "added": "il y a 4 mois",
-      "addedAt": "2026-09-01T13:54:16.083Z",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "31/03/2027",
       "deadlineAt": "2027-03-31T00:00:00.000Z",
       "audience": "Tous",
@@ -3055,7 +2749,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 4 mois",
-      "addedAt": "2026-09-01T13:54:16.083Z",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "14/02/2027",
       "deadlineAt": "2027-02-14T00:00:00.000Z",
       "audience": "Tous",
@@ -3079,7 +2773,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 4 mois",
-      "addedAt": "2026-09-01T13:54:16.083Z",
+      "addedAt": "2026-09-02T14:07:31.046Z",
       "deadline": "30/06/2027",
       "deadlineAt": "2027-06-30T00:00:00.000Z",
       "audience": "Tous : écrivains confirmés, débutants et jeunes auteurs",
@@ -3104,7 +2798,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
+      "addedAt": "2026-08-03T14:07:31.046Z",
       "deadline": "15/02/2027",
       "deadlineAt": "2027-02-15T00:00:00.000Z",
       "audience": "Collégiens et lycéens, individuel, collectif ou scolaire",
@@ -3128,7 +2822,7 @@
         "format_poème"
       ],
       "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
+      "addedAt": "2026-08-03T14:07:31.046Z",
       "deadline": "30/01/2027",
       "deadlineAt": "2027-01-30T00:00:00.000Z",
       "audience": "Tous",
@@ -3152,7 +2846,7 @@
         "format_poème"
       ],
       "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
+      "addedAt": "2026-08-03T14:07:31.046Z",
       "deadline": "15/03/2027",
       "deadlineAt": "2027-03-15T00:00:00.000Z",
       "audience": "CM2-20 ans",
@@ -3176,7 +2870,7 @@
         "format_texte"
       ],
       "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
+      "addedAt": "2026-08-03T14:07:31.046Z",
       "deadline": "28/02/2027",
       "deadlineAt": "2027-02-28T00:00:00.000Z",
       "audience": "18 ans minimum",
@@ -3191,54 +2885,6 @@
       "reward": "150 €, publication dans Cosmos IV (septembre 2027)"
     },
     {
-      "id": "4905",
-      "publisher": "Revue Ascendances, culture et généalogie",
-      "title": "Appel à textes n°4",
-      "url": "https://pagicare.wixsite.com/ascendances",
-      "image": "/assets/screenshots/4905.png",
-      "tags": [
-        "format_poème"
-      ],
-      "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "18 ans minimum",
-      "audienceCategories": [
-        "audience_18_plus",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Un message d'espoir pour l'humanité ou un hommage à une personne chère disparue.",
-      "length": "3-14 vers",
-      "reward": "Publication possible dans le prochain numéro de la revue numérique, le meilleur texte de chaque catégorie sera mis en valeur sur le site et dans un clip vidéo"
-    },
-    {
-      "id": "4900",
-      "publisher": "Association Bigornette",
-      "title": "Appel à textes - Lui",
-      "url": "https://www.patreon.com/Bigornette/posts/lui-appel-texte-162477319",
-      "image": "/assets/screenshots/4900.png",
-      "tags": [
-        "format_texte"
-      ],
-      "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Lui, c'est l'homme dans tous ses états.",
-      "length": "25 000 sec maximum",
-      "reward": "Publication dans le fanzine et sur le site, exemplaires offerts"
-    },
-    {
       "id": "4898",
       "publisher": "Association Saint Georges club",
       "title": "Concours de nouvelles",
@@ -3248,7 +2894,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 5 mois",
-      "addedAt": "2026-08-02T13:54:16.083Z",
+      "addedAt": "2026-08-03T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Pour tout public qui aime écrire et raconter des histoires",
@@ -3272,7 +2918,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 6 mois",
-      "addedAt": "2026-07-03T13:54:16.083Z",
+      "addedAt": "2026-07-04T14:07:31.046Z",
       "deadline": "05/01/2027",
       "deadlineAt": "2027-01-05T00:00:00.000Z",
       "audience": "15 ans minimum",
@@ -3296,7 +2942,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 6 mois",
-      "addedAt": "2026-07-03T13:54:16.083Z",
+      "addedAt": "2026-07-04T14:07:31.046Z",
       "deadline": "26/03/2027",
       "deadlineAt": "2027-03-26T00:00:00.000Z",
       "audience": "12-17 ans",
@@ -3311,32 +2957,6 @@
       "reward": "Prix, publication dans la revue du Parc national, journée en montagne accompagnée par un garde du Parc national, place pour le spectacle du vendredi ou samedi soir du 7e festival Murmure du Monde, livre sur les Pyrénées"
     },
     {
-      "id": "4848",
-      "publisher": "Revue L'Éponge",
-      "title": "Appel à textes",
-      "url": "https://www.leponge.eu/appel-a-textes-et-illustrations/",
-      "image": "/assets/screenshots/4848.png",
-      "tags": [
-        "format_nouvelle",
-        "format_poème",
-        "format_texte"
-      ],
-      "added": "il y a 6 mois",
-      "addedAt": "2026-07-03T13:54:16.083Z",
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Comment voyez-vous le monde de demain ? Comment imaginez-vous notre avenir dans les domaines de l'écologie, du travail, de la culture, de la politique ou encore des relations sociétales ou amoureuses ? Vivrons-nous dans une utopie ou une dystopie ? Qu'importe votre nature optimiste ou pessimiste, nous vous invitons à voyager dans le futur à bord des machines Imagination ou Anticipation. Nous avons hâte de lire, sous forme de poèmes ou de nouvelles, le récit de vos aventures radieuses ou cauchemardesques.",
-      "length": "19 000 sec maximum",
-      "reward": "Publication dans le numéro 11 de la revue"
-    },
-    {
       "id": "4700",
       "publisher": "Association Feignies Loisirs Animations Culture, Ville de Feignies, Médiathèque Jean Jarosz",
       "title": "Concours de nouvelles France Philippe 2026",
@@ -3346,7 +2966,7 @@
         "format_nouvelle"
       ],
       "added": "il y a 9 mois",
-      "addedAt": "2026-04-04T13:54:16.083Z",
+      "addedAt": "2026-04-05T14:07:31.046Z",
       "deadline": "30/06/2028",
       "deadlineAt": "2028-06-30T00:00:00.000Z",
       "audience": "Tous",
@@ -3370,7 +2990,7 @@
         "format_poème"
       ],
       "added": "il y a 10 mois",
-      "addedAt": "2026-03-05T13:54:16.083Z",
+      "addedAt": "2026-03-06T14:07:31.046Z",
       "deadline": "31/01/2027",
       "deadlineAt": "2027-01-31T00:00:00.000Z",
       "audience": "Tous",
@@ -3408,36 +3028,12 @@
       "theme": "Libre.",
       "length": "250 000 sec maximum",
       "reward": "Publication à compte d'éditeur pour le roman sélectionné. Nous n'excluons pas d'en publier plusieurs si nous recevons des perles."
-    },
-    {
-      "id": "4523",
-      "publisher": "Récit-page",
-      "title": "Appel à textes",
-      "url": "http://www.recit-page.fr/",
-      "image": "/assets/screenshots/4523.png",
-      "tags": [
-        "format_texte"
-      ],
-      "added": "il y a 1 an",
-      "addedAt": null,
-      "deadline": "31/12/2026",
-      "deadlineAt": "2026-12-31T00:00:00.000Z",
-      "audience": "Tous",
-      "audienceCategories": [
-        "audience_no_age_constraint",
-        "audience_no_geo_constraint"
-      ],
-      "fee": "0 €",
-      "feeCategory": "fee_free",
-      "theme": "Libre",
-      "length": "1 page maximum",
-      "reward": "Publication sur le site"
     }
   ],
   "feeFilterOptions": [
     {
       "value": "fee_free",
-      "label": "gratuit (0 €) (111)"
+      "label": "gratuit (0 €) (94)"
     },
     {
       "value": "fee_variable",
@@ -3445,7 +3041,7 @@
     },
     {
       "value": "fee_1_10",
-      "label": "1 € à 10 € (13)"
+      "label": "1 € à 10 € (14)"
     },
     {
       "value": "fee_11_20",
@@ -3465,7 +3061,7 @@
     {
       "group": "Âge",
       "value": "audience_minors_and_up",
-      "label": "Mineurs (à partir de X ans) (18)"
+      "label": "Mineurs (à partir de X ans) (15)"
     },
     {
       "group": "Âge",
@@ -3475,7 +3071,7 @@
     {
       "group": "Âge",
       "value": "audience_18_plus",
-      "label": "18 ans et plus (29)"
+      "label": "18 ans et plus (27)"
     },
     {
       "group": "Âge",
@@ -3500,12 +3096,7 @@
     {
       "group": "Localisation",
       "value": "geo_france",
-      "label": "France (2)"
-    },
-    {
-      "group": "Localisation",
-      "value": "geo_nouvelle_aquitaine",
-      "label": "Nouvelle-Aquitaine (1)"
+      "label": "France (1)"
     },
     {
       "group": "Localisation",
